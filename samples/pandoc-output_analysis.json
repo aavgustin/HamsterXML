@@ -1,0 +1,1696 @@
+{
+  "source_file": "pandoc-output.json",
+  "block_count": 204,
+  "blocks": [
+    {
+      "id": 0,
+      "type": "Table",
+      "text": "Creative Commons LicenseOriginal scientific paperhttps://doi.org/10.31784/zvr.9.1.3Creative Commons Attribution –NonCommercial 4.0 International LicenseReceived: 30. 11. 2020.Accepted: 12. 3. 2021.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[0]"
+    },
+    {
+      "id": 1,
+      "type": "Para",
+      "text": "Creative Commons License",
+      "formatting": [],
+      "path": "blocks[0].content[3][1][0][1][0][4][0]"
+    },
+    {
+      "id": 2,
+      "type": "Para",
+      "text": "Original scientific paper",
+      "formatting": [],
+      "path": "blocks[0].content[3][1][0][1][1][4][0]"
+    },
+    {
+      "id": 3,
+      "type": "Para",
+      "text": "https://doi.org/10.31784/zvr.9.1.3",
+      "formatting": [],
+      "path": "blocks[0].content[3][1][0][1][1][4][1]"
+    },
+    {
+      "id": 4,
+      "type": "BlockQuote",
+      "text": "Creative Commons Attribution –NonCommercial 4.0 International License",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[0].content[4][0][3][0][1][0][4][0]"
+    },
+    {
+      "id": 5,
+      "type": "Para",
+      "text": "Creative Commons Attribution –",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[0].content[4][0][3][0][1][0][4][0].content[0]"
+    },
+    {
+      "id": 6,
+      "type": "Para",
+      "text": "NonCommercial 4.0 International License",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[0].content[4][0][3][0][1][0][4][0].content[1]"
+    },
+    {
+      "id": 7,
+      "type": "Para",
+      "text": "Received: 30. 11. 2020.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[0].content[4][0][3][0][1][1][4][0]"
+    },
+    {
+      "id": 8,
+      "type": "Para",
+      "text": "Accepted: 12. 3. 2021.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[0].content[4][0][3][0][1][1][4][1]"
+    },
+    {
+      "id": 9,
+      "type": "Para",
+      "text": "SENTIMENT ANALYSIS OF SOCIAL MEDIA CONTENT IN CROATIAN HOTEL INDUSTRY",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[1]"
+    },
+    {
+      "id": 10,
+      "type": "Para",
+      "text": "Jelena Mušanović",
+      "formatting": [],
+      "path": "blocks[2]"
+    },
+    {
+      "id": 11,
+      "type": "Para",
+      "text": "PhD, Postdoctoral Researcher, Faculty of Tourism and Hospitality Management, University of Rijeka, Primorska 42, 51410 Opatija, Croatia; e-mail: jelenak@fthm.hr",
+      "formatting": [],
+      "path": "blocks[3]"
+    },
+    {
+      "id": 12,
+      "type": "Para",
+      "text": "Jelena Dorčić",
+      "formatting": [],
+      "path": "blocks[4]"
+    },
+    {
+      "id": 13,
+      "type": "Para",
+      "text": "PhD, Teaching Assistant, University of Rijeka, Faculty of Tourism and Hospitality Management, Primorska 42, p.p. 97, 51410 Opatija, Croatia; e-mail: jdorcic@fthm.hr",
+      "formatting": [],
+      "path": "blocks[5]"
+    },
+    {
+      "id": 14,
+      "type": "Para",
+      "text": "Tea Baldigara",
+      "formatting": [],
+      "path": "blocks[6]"
+    },
+    {
+      "id": 15,
+      "type": "Para",
+      "text": "PhD, Full Professor, University of Rijeka, Faculty of Tourism and Hospitality Management, Primorska 42, p.p. 97, 51410 Opatija, Croatia; e-mail: teab@fthm.hr",
+      "formatting": [],
+      "path": "blocks[7]"
+    },
+    {
+      "id": 16,
+      "type": "Para",
+      "text": "ABSTRACT",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[8]"
+    },
+    {
+      "id": 17,
+      "type": "Para",
+      "text": "While social media have become a daily routine in modern society, brand communication and engagement with customers have become essential elements of marketing strategy and success in the tourism and hotel industry. This revolution of social media, in tourism and hospitality marketing, contributed to the rise of a novel sentiment analysis from a machine learning and natural language processing point of view. The purpose of the study is: to provide a general descriptive overview of comments posted by Facebook page followers; to identify specific textual attributes of hotel brand posts on social media and to apply the sentiment analysis to Facebook comments from four- and five-star hotel brands in Croatia to identify and compare customers' feelings and attitudes towards the staff, services and products that hotel brands promote by posting messages on Facebook pages. To analyse hotel brand sentiments, the authors collected a total of 4,248 comments and 2,373 postings in English, German and Italian. The results showed that the comments on four- and five-star hotel brands expressed predominantly positive sentiments. Despite the positively oriented sentiments in the comments, Facebook page followers are predominantly passive users and do not tend to comment actively. The results can be used by marketers in the tourism and hospitality industry to plan their future social media communication strategies.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[9]"
+    },
+    {
+      "id": 18,
+      "type": "Para",
+      "text": "Key words: brand communication, social media marketing, sentiment analysis, Facebook comments, hotel industry",
+      "formatting": [
+        "Emph",
+        "Strong"
+      ],
+      "path": "blocks[10]"
+    },
+    {
+      "id": 19,
+      "type": "Para",
+      "text": "1. INTRODUCTION",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[11]"
+    },
+    {
+      "id": 20,
+      "type": "Para",
+      "text": "The growth of Web 2.0 and social media has enabled the development of user-generated content (UGC) and created a new marketing era that refers to the \"extended field of relationship marketing\", which has shifted strongly towards the online environment and has reinforced the dynamic and interactive business environment in the hospitality and tourism sector (Kim, Yoo and Yang, 2019; So and Li, 2020). Tourism and hospitality service providers look for unique ways to involve customers in the value-added process and enable personalized experiences (So and Li, 2020). The authors López Barbosa, Sánchez-Alonso and Sicilia-Urban (2015) emphasized the enormous value of customers' feelings or attitudes towards services or products based on customer-generated content researchers, companies and customers themselves. In the age of experience economy, the perceived value of a product or service depends largely on the consumption experience and not on ready-made value propositions aimed at making customer experiences more inimitable and memorable (Lei et al., 2020). Brands in the tourism and hotel industry invest in digital marketing strategies (e.g. Facebook’s brand pages) to enhance customer engagement on social media (Su, Reynolds and Sun, 2015). The authors Kumar and Mirchandani (2012) stated that “these investments often see a substantial return on investment, as positive customer interactions in social media experience a ripple effect when they extend from a single user to the broader social network.” Therefore, customer engagement in social media can be seen as a crucial source of information, as previous studies show that customer engagement affects positively consumers’ brand awareness (Hutter et al., 2013; So et al., 2016), word-of-mouth activities (Hutter et al., 2013), improves customers' brand valuations and future purchase intentions (Hollebeek, Glynn and Brodie, 2014).",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[12]"
+    },
+    {
+      "id": 21,
+      "type": "Para",
+      "text": "With the spread of UGC on various platforms, different opportunities have arisen for marketers and researchers. Through online sentiment analysis, the \"big data\" produced offered marketers the opportunity to gather marketing intelligence (Erevelles, Fukawa and Swayne, 2016) and researchers the ability to systematically extract and classify consumer sentiment about products and services expressed in comments and postings on social media sites in order to obtain brand attitudes and new market trends (Rambocas and Pacheco, 2018). User-generated content with a focus on comments/reviews in social media can significantly influence the buying decision of potential customers (Ma, Cheng and Hsiao, 2018). The authors Levy, Duan, and Boo (2013) pointed out that more than half of all hotel bookings are influenced by online reviews. Therefore, it is essential for business managers to stay current on technology, customers and social media to align marketing and business efforts with customer needs and issues (Moro and Rita, 2018).",
+      "formatting": [],
+      "path": "blocks[13]"
+    },
+    {
+      "id": 22,
+      "type": "Para",
+      "text": "The importance of continuous research on social presence can be seen in the previously highlighted survey on respondents' attitudes to Croatia's online reputation as a tourist destination (Mušanović, 2020). The results indicated that 72.8 per cent of the respondents use other tourists' comments as a source of information when searching for information online. A total of 49.8 per cent of respondents read consumer reviews on travel review portals, 46.2 per cent use social media as a source of information, 41.6 per cent use social sharing sites. The most reliable sources are those that offer up-to-date information (52.5 per cent) and those that have the most votes and likes (42.6 per cent).",
+      "formatting": [],
+      "path": "blocks[14]"
+    },
+    {
+      "id": 23,
+      "type": "Para",
+      "text": "Recently, in a literature review on the role of social media and advertising in hospitality, tourism and travel sectors, Chu, Deng and Cheng (2020) called for qualitative studies, as most studies relied on quantitative methods such as structural equation modelling, content analysis, descriptive analysis and regression analysis. Among others, only two studies with text analysis (Wattanacharoensil and Schuckert, 2015; Chang, Ku, & Chen, 2019) and six studies with thematic analysis were identified ( Chan and Guillet, 2011; Lim, Chung and Weaver, 2012; Line and Runyan, 2012; (Blichfeldt and Smed, 2015; Blichfeldt and Smed, 2015; Moro & Rita, 2018). In order to contribute to the applied methods in social media and hospitality research, sentiment analysis is used.",
+      "formatting": [],
+      "path": "blocks[15]"
+    },
+    {
+      "id": 24,
+      "type": "Para",
+      "text": "Despite the above facts, the importance and significance of customer engagement and their feelings and/or attitudes towards services or products based on UGC cannot be ignored, given the fact that brand communication, advertising and customer engagement are the main business models for many social media platforms and should be researched continuously (Moro and Rita, 2018). The social networking platform Facebook is a good choice to maintain analysis as the largest social media platform that creates a dynamic environment for brand communication and consumer engagement (Su et al., 2015).",
+      "formatting": [],
+      "path": "blocks[16]"
+    },
+    {
+      "id": 25,
+      "type": "Para",
+      "text": "The purpose of the study is: a) to provide a general descriptive overview of comments posted by Facebook page followers; b) to identify specific textual attributes of hotel brand posts on social media that may lead to customer engagement (embodied here as reactions, comments, and shares); c) to apply the sentiment analysis to Facebook comments of four- and five-star hotel brands in Croatia; d) to identify and compare the feelings and attitudes of customers towards the staff, services and products that hotel brands promote by posting messages on Facebook pages; e) to offer meaningful implications for interactive marketing practitioners, online advisers, and social media website operators in the hospitality sector.",
+      "formatting": [],
+      "path": "blocks[17]"
+    },
+    {
+      "id": 26,
+      "type": "Para",
+      "text": "The aim of this study is therefore to answer the following research questions:",
+      "formatting": [],
+      "path": "blocks[18]"
+    },
+    {
+      "id": 27,
+      "type": "OrderedList",
+      "text": "How active are the page followers (users) on the hotel brand's Facebook pages in terms of hotel categorisation?Is there a difference between the sentiment scales of four- and five-star hotel brands in comments posted by page followers on Facebook?What kind of sentiment do Croatian five-star hotel brands spread among Facebook users through comments posted on Facebook?",
+      "formatting": [],
+      "path": "blocks[19]"
+    },
+    {
+      "id": 28,
+      "type": "Para",
+      "text": "How active are the page followers (users) on the hotel brand's Facebook pages in terms of hotel categorisation?",
+      "formatting": [],
+      "path": "blocks[19].content[1][0][0]"
+    },
+    {
+      "id": 29,
+      "type": "Para",
+      "text": "Is there a difference between the sentiment scales of four- and five-star hotel brands in comments posted by page followers on Facebook?",
+      "formatting": [],
+      "path": "blocks[19].content[1][1][0]"
+    },
+    {
+      "id": 30,
+      "type": "Para",
+      "text": "What kind of sentiment do Croatian five-star hotel brands spread among Facebook users through comments posted on Facebook?",
+      "formatting": [],
+      "path": "blocks[19].content[1][2][0]"
+    },
+    {
+      "id": 31,
+      "type": "Para",
+      "text": "Following, the literature review, the research methodology is explained and the applied sentiment analysis data flowchart are described. Finally, the obtained results are presented and discussed and the most significant conclusions are reported.",
+      "formatting": [],
+      "path": "blocks[20]"
+    },
+    {
+      "id": 32,
+      "type": "Para",
+      "text": "2. LITERATURE REVIEW",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[21]"
+    },
+    {
+      "id": 33,
+      "type": "Para",
+      "text": "2.1 Social media and advertising in tourism and hospitality",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[22]"
+    },
+    {
+      "id": 34,
+      "type": "Para",
+      "text": "Only a decade ago, social media were considered to be platforms or applications that allow users to socialize, network and share digital content, information and/or sentiments (Kaplan and Haenlein, 2010). With the development of social media, such definitions no longer reflect the full potential and purpose of social media and it is agreed that social media have become one of the most important advertising venues for marketers Chu et al. (2020). Social media may serve today as a channel for a number of marketing activities, such as customer relationship management, customer service, buyer research etc. (Ashley and Tuten, 2014). In other words, as a “dynamic, interconnected, egalitarian and interactive organism”, social media has enabled brands and customers to connect through various platforms that allow social networks to build on common interests and values (Peters et al., 2013). This connectedness can be determined as strong or weak \"social ties\", which play an important role in determining the recommendation behaviour of customers (Verlegh et al., 2013; Li, Larimo and Leonidou, 2020).",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[23]"
+    },
+    {
+      "id": 35,
+      "type": "Para",
+      "text": "Social interactions between brands and customers not only influence consumer decisions, but also the connection patterns of users and the strength of social ties indicate the intensity of social interactions (Aral and Walker, 2014; Li et al., 2020). The brand communication and generation of social media data has increasingly enabled brands to better manage customer relationships and improve business decisions (Libai et al., 2010). A large amount of social media data from different social media types and formats can be easily extracted and meaningfully used with modern information technologies, which helps tourism marketers to understand the actual sentiments and experiences of tourists.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[24]"
+    },
+    {
+      "id": 36,
+      "type": "Para",
+      "text": "The collection and value creation through social media data has been identified as a new strategic resource that can improve marketing results, it can also serve as an important source for customer analysis, market research and crowdsourcing of new ideas (Gnizy, 2019). It should be emphasized that social media platforms (primarily Facebook) are considered by advertisers as the most beneficial platforms for sharing brand-related content and promoting brand associations (Pütter, 2017).",
+      "formatting": [],
+      "path": "blocks[25]"
+    },
+    {
+      "id": 37,
+      "type": "Para",
+      "text": "The phenomenon of social media in hospitality and tourism has received a lot of attention from different perspectives. A content analysis study by Leung, Law, van Hoof, and Buhalis (2013) based on social media studies published between 2007 and 2011, showed that consumer-centred research focuses on the influence of social media on the travel planning process. Another content analysis by Nusair (2020) included 439 social media articles published in 51 hospitality and tourism journals between 2002 and 2016 and showed that social media research in hospitality and tourism is mainly based on quantitative methods. The author found that large datasets, netnography, Travel 2.0 and Web 2.0 were topics that marked a new trend in social media research that emerged between 2011 and 2016. The authors Chu et al. (2020) identified three main perspectives in literature, namely: use of social media from the consumer's perspective, organization’s perspective and the effects of social media, while Knoll (2016) identified seven main research topics on advertising in social media: use of advertising in social media, attitudes towards and exposure to advertising, targeting, user-generated content in advertising, electronic word-of-mouth in advertising, consumer-generated advertising and other advertising effects. The authors Leung, Bai and Erdem (2017) explored the message strategy and its effectiveness in a study of 1,837 messages from 12 hotel brand Facebook pages based on a quantitative methodology. The authors found that the picture message was the best message format. Leung (2019) proved that destinations' Facebook pages are effective in terms of improving fans' visit intentions. Leung (2019) conducted an extensive literature review of Facebook marketing research in the tourism and hospitality industry with three objectives. The first was to investigate how Facebook influences fan behaviour through survey methods and modelling (Choi, Fowler, Goh, and Yuan, 2016; Kang, Tang and Fiore, 2014; Lee, Xiong and Hu, 2012; Leung and Tanford, 2016). Second, to develop a typology of Facebook messages based on content analysis and examine the attractiveness of messages based on the number of likes, comments and shares (Kwok and Yu, 2013; Wang and Kubickova, 2017; Su et al., 2013; Leung, Bai and Erdem, 2017). The third purpose of Facebook marketing research is to investigate the marketing effectiveness of messages through experimental design (Atwood and Morosan, 2015; Cervellon and Galipienzo, 2015; Ladhari and Michaud, 2015; Leung, Tanford and Jiang, 2017). The monetary value of a single Facebook “like” to a business in general is found to be considerable (Gruss, Kim and Abrahams, 2020).",
+      "formatting": [],
+      "path": "blocks[26]"
+    },
+    {
+      "id": 38,
+      "type": "Para",
+      "text": "More recently, researchers have shown a growing interest in exploring what encourages likes, comments and shares (Mochon, Johnson, Schwartz and Ariely, 2017), while marketers are replacing advertising-based content with brand-based content in an effort to increase social media activity and customer engagement (Facebook for Business, 2013).",
+      "formatting": [],
+      "path": "blocks[27]"
+    },
+    {
+      "id": 39,
+      "type": "Para",
+      "text": "2.2 Branding with social media",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[28]"
+    },
+    {
+      "id": 40,
+      "type": "Para",
+      "text": "Branding has been identified as a topic of great relevance to attract consumer attention and to respond with messages to promote brand building and stimulate purchasing behaviour in the hotel industry worldwide (Forgacs, 2003; Moro and Rita, 2018). Brand communication on social media refers to any brand-related communication “distributed via social media that enables internet users to access, share, engage with, add to, and co-create” (Alhabash, Mundel and Hussain, 2017). Brand presence on social media occurs as paid display advertising, brand participating in social networks as a brand persona, published branded content, and branded engagement opportunities for consumer participation (Ashley and Tuten, 2014). Therefore, the social media business model perspective plays an important role as companies generate revenue while offering free services and users make their final purchasing decisions. As a result of brand activities in social media, brand awareness and brand liking can be increased, customer loyalty and engagement can be promoted, the mouth-to-mouth communication of consumers about the brand can be stimulated, and traffic can be directed to brand locations online and offline (Ashley and Tuten, 2014).",
+      "formatting": [],
+      "path": "blocks[29]"
+    },
+    {
+      "id": 41,
+      "type": "Para",
+      "text": "Alalwan, Rana, Dwivedi and Algharabat (2017) conducted a literature review on social media in marketing and examined 35 articles with related topics on branding through social media platforms, arguing the crucial influence of marketing activities on brand awareness and identity. Muk and Chung (2014) proved that customers can be motivated to follow a brand site in social media by hedonic and utilitarian factors. Christo (2015) empirically investigated that the characteristics of social media brands play a strong role in predicting customer trust, with a consequence of a positive impact on brand loyalty. Furthermore, Smith and Gallicano (2015) confirmed that Twitter and Facebook are more effective social media platforms for communicating with customers and creating and presenting brand stories than YouTube. Nusair, Bilgihan, Okumus and Cobanoglu (2013) assured that brand innovation is influenced by the importance of social media as a strategic mechanism.",
+      "formatting": [],
+      "path": "blocks[30]"
+    },
+    {
+      "id": 42,
+      "type": "Para",
+      "text": "Brand presence and advertising messages in social media must be carefully designed to serve their purposes. Since travel experiences are intangible, advertising focuses essentially on images and can evoke and influence the message recipient’s mental imagery of the hotel or trip (Wang and Lehto, 2020).",
+      "formatting": [],
+      "path": "blocks[31]"
+    },
+    {
+      "id": 43,
+      "type": "Para",
+      "text": "2.3 Sentiment analysis in the hospitality context",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[32]"
+    },
+    {
+      "id": 44,
+      "type": "Para",
+      "text": "The development of sentiment analysis was driven by the need to know what others think (Ma et al., 2018). Thanks to the advances in machine learning and data mining, sentiment analysis techniques provide an opportunity to transform qualitative data into quantitative emotional values in a series of words or texts, to compare their online presence with that of their competitors and to create possibilities for more innovative research design (Ma, Cheng and Hsiao, 2018). Therefore, the goal of automatic sentiment recognition is to provide information and extract sentiments from behavioural data. Opinions and attitudes are essential components of interactions between parties, as they provide information that helps to interpret the meaning behind a person's behaviour (intentions) (Zhang and Provost, 2018).",
+      "formatting": [],
+      "path": "blocks[33]"
+    },
+    {
+      "id": 45,
+      "type": "Para",
+      "text": "Although the sentimental analysis has been examined in different areas, this paper focuses on the field of social media in hospitality, which is a relatively new phenomenon that started approximately ten years ago with the authors Pekar and Ou (2008). The authors performed sentiment analysis (Termextractor22 tool was used) on 268 customers’ hotel reviews based on the natural language processing algorithm with expressions describing different hotel features. The main outcome of this study was the developement of the sentiment relationship between the topic of the sentence and the sentiment itself. Shi and Li (2011) performed the sentiment analysis on a sample of 4000 positive and negative hotel reviews using the support vector machine (SVM) based supervised machine learning model. To improve the understanding of visualizations, Chen, Chen and Takama (2016) applied latent Dirichlet allocation (LDA) to cluster reviews. An interactive visualization system was proposed by the authors, it presented sentiment words with aspects based on natural language processing and sentiment lexicons. Geetha, Singha and Sinha (2017) explored the relationship between customer sentiment and online customer ratings of 496 hotels. The authors used the supervised learning algorithm and performed the analysis using Wordnet 3.0 abs Sentiwordnet 3.0 tools. The customer ratings and actual customer feelings were shown to be consistent across hotels belonging to the two categories of premium and budget. The findings of Park, Kang, Choi and Han (2020) show that the feedback reviews of re-visitors tend to contain more words in a sentence and reveal more positive/negative sentiments than those of one-time visitors. The authors used linguistic inquiry and word count to conduct a sentiment analysis on the user feedback reviews. Luo, Hunag and Wang (2020) applied a sentiment analysis on 363,723 Chinese-text online reviews using the Jieba tool for Python and the Word2Vec tool to calculate similarity and term frequency. The most positive sentiments are associated, by location followed by facilities, service, price, image and reservation experience, while negative sentiments include sound insulation, air conditioning, bedding, windows, toilets, TV sets, WiFi signals, towels, elevators, hair dryers, slippers, toilet bowls, cash return, bills. The authors Ma et al. (2018) gave a critical overview of the origin, development and process of sentiment analysis in the context of hospitality research and emphasized the beginning of the use of sentiment analysis to analyse customer comments, although hospitality organizations rely heavily on word-of-mouth on the Internet.",
+      "formatting": [],
+      "path": "blocks[34]"
+    },
+    {
+      "id": 46,
+      "type": "Para",
+      "text": "The text analysis has provided a set of tools for the direct analysis of text content in social media, especially in the area of novel feature sets, sentiment analysis and semantic understanding (Gruss, Kim and Abrahams, 2020).",
+      "formatting": [],
+      "path": "blocks[35]"
+    },
+    {
+      "id": 47,
+      "type": "Para",
+      "text": "3. METHODOLOGY",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[36]"
+    },
+    {
+      "id": 48,
+      "type": "Para",
+      "text": "Before the coronavirus COVID-19 triggered an unprecedented global crisis with enormous impact on the political, social and economic system, Croatian tourism was in its \"full bloom\", breaking tourist records year after year. In 2019, Croatia recorded 21 million tourist arrivals and 108.6 million overnight stays, as published by the Ministry of Tourism and Sport of the Republic of Croatia (2020a). For the first time in Croatian tourism history, more than 20 million tourists visited the destination (90% was accounted by foreign tourists). In total, 39 million overnight stays were recorded in private accommodation, 25 million overnight stays in hotels and 19 million overnight stays at campsites (Ministry of Tourism and Sport of the Republic of Croatia, 2020a). Therefore, it is considered appropriate to conduct the analysis on Croatian hotel brands on social media.",
+      "formatting": [],
+      "path": "blocks[37]"
+    },
+    {
+      "id": 49,
+      "type": "Para",
+      "text": "According to the official data published by the Ministry of Tourism of the Republic of Croatia in January 2020, a total of 44 five-star hotels and 329 four-star hotels are categorized (Ministry of Tourism and Sport of the Republic of Croatia, 2020b). The data was collected in February 2020 using NCapture for NVivo and manually from Facebook, as the most popular social networking site. Given the large number of hotel brands in Croatia, several selection criteria had to be defined. First of all, in order to narrow down and specify the sample, hotel brands listed on the first ten pages of the website www.booking.com sorted by hotel rating and category were included in the sample. Secondly, all selected hotel brands had to be searched and checked for an official Facebook website. Hotel brands that did not have an official hotel brand Facebook page, hotel brands that did not post in English and hotel brands that did not post at least three postings per month were excluded from the research. Finally, the sample comprised a total of 31 hotel brands, namely 10 five-star hotel brands and 15 four-star hotel brands. Thirtheen 4-star hotels are located at the searside, of which four belog to hotel chains. Two 4-star hotels are located in the continental part of Croatia. Eight 5-star hotels are located at the seaside, of which six belong to hotel chains. Two 5-star hotels are located in the contentnal part of Croatia of which one belongs to the hotel chain. One, two and three-star hotel brands were not observably active on their Facebook pages and were therefore excluded from the sample. The analysis included postings and comments from hotel brands published from January to December 2019. A total of 1,743 comments and 1,026 postings from 5-star hotel brands, and 2,505 comments and 1,347 postings from 4-star hotel brands were collected.",
+      "formatting": [],
+      "path": "blocks[38]"
+    },
+    {
+      "id": 50,
+      "type": "Para",
+      "text": "Before data analysis, common text pre-processing functions from R's tm package in R Studio were applied. These functions are: tolower (makes all text lower case), removePunctuation (removes functions such as dots and exclamation marks), stripWhitespace (removes tables, extra spaces), removeNumbers (removes numbers), removeWords (removes certain words (e.g. he and she) or data scientist defined step words), stemDocument (reduces prefixes and suffixes on words, making term aggregation easier). To obtain meaningful results, additional functions were applied to remove hypertext transfer protocols (\"http\"), World Wide Web (\"WWW\") and symbols such as hashtags (\"#\") and at signs (\"@\"), as some comments only contained tags from relatives or links to web pages. The flow chart of the proposed system for mining Facebook comments towards hotel brands is illustrated in Figure 1. Furthermore, the analysis only contained comments in English, German and Italian. Finally, a sample of 725 postings from 5-star hotel brands and 705 postings from 4-star hotels was included in the final analysis.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[39]"
+    },
+    {
+      "id": 51,
+      "type": "Para",
+      "text": "Figure 1: Flowchart of Sentiment Analysis of Facebook hotel brand comments",
+      "formatting": [],
+      "path": "blocks[40]"
+    },
+    {
+      "id": 52,
+      "type": "Para",
+      "text": "Source: Authors",
+      "formatting": [],
+      "path": "blocks[41]"
+    },
+    {
+      "id": 53,
+      "type": "Para",
+      "text": "To answer the research questions, sentiment analysis with the AFINN and Bing lexicons was applied. The non-binary AFINN lexicon manually rates words from -5 to 5, with negative values indicating negative sentiment and positive values indicating positive sentiments. The higher the score, the higher the degree of positivity or negativity. There is no fixed range within which AFINN ratings are limited. The Bing lexicon categorizes words in a binary fashion into positive and negative categories.",
+      "formatting": [],
+      "path": "blocks[42]"
+    },
+    {
+      "id": 54,
+      "type": "Para",
+      "text": "The sentiment analysis aimed to obtain a calculation of emotional polarity (positive and negative) and an understanding of the attitudes, opinions and emotions expressed. A major advantage of sentiment analysis is that online comments can be collected and analysed in real time. Despite the challenges of automatically detecting sentiment in text (e.g. complexity and subtlety of language use, use of creative and non-standard language, lack of para-linguistic information, lack of large amounts of labelled data, subjective and cross-cultural differences) (Kwartler, 2017), the authors proved the accuracy of given sentiments and results.",
+      "formatting": [],
+      "path": "blocks[43]"
+    },
+    {
+      "id": 55,
+      "type": "Para",
+      "text": "4. RESULTS",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[44]"
+    },
+    {
+      "id": 56,
+      "type": "Para",
+      "text": "To gain insight into the characteristics of comments published in hotel brand posts, a descriptive outline is provided. According to the analysis, in 2019 a total of 1,026 postings and 1,743 comments from Croatian five-star hotel brands and a total of 1,347 postings and 2,505 comments from Croatian four-star hotel brands were recorded on Facebook pages. Of the 88,126 page followers of four-star hotel brands on Facebook, most are active during the day and in the afternoon. In total, 881 comments are posted during the day, 135 in the evening and none at night. Of the 244,790 page followers of five-star hotel brands on Facebook, most comments are posted in the afternoon (675) and evening (847).",
+      "formatting": [],
+      "path": "blocks[45]"
+    },
+    {
+      "id": 57,
+      "type": "Para",
+      "text": "Graph 1. Distribution of Facebook comments by parts of the day",
+      "formatting": [],
+      "path": "blocks[46]"
+    },
+    {
+      "id": 58,
+      "type": "Para",
+      "text": "Source: Authors",
+      "formatting": [],
+      "path": "blocks[47]"
+    },
+    {
+      "id": 59,
+      "type": "Para",
+      "text": "The descriptive analysis of both hotel brand categorizations shows that the activity of Facebook followers is highest from August to December, reflecting the end of the peak season and the low season. The lowest activity is seen from January to July (Graph 2).",
+      "formatting": [],
+      "path": "blocks[48]"
+    },
+    {
+      "id": 60,
+      "type": "Para",
+      "text": "Graph 2 Distribution of Facebook comments by months in 2019",
+      "formatting": [],
+      "path": "blocks[49]"
+    },
+    {
+      "id": 61,
+      "type": "Para",
+      "text": "Source: Authors",
+      "formatting": [],
+      "path": "blocks[50]"
+    },
+    {
+      "id": 62,
+      "type": "Para",
+      "text": "To identify specific text attributes of hotel brand posts in social media that lead to customer engagement, customer reactions (emojis), comments, shares and number of page followers are collected to calculate the index of interaction rate. The interaction rate index indicates the number of interactions (reactions, comments, shares) in relation to the size of the page (Lies and Fuß, 2019). According to the four-star hotel brands, a total of 204,814 customer reactions (emojis), 2,505 customer comments, 6,039 customer shares and 244,790 page followers were observed. The interaction rate is 87.16 and indicates the average number of interactions per 100 followers of the site, which is very low and is not considered successful.",
+      "formatting": [],
+      "path": "blocks[51]"
+    },
+    {
+      "id": 63,
+      "type": "Para",
+      "text": "According to the five-star hotel brands, a total of 144,947 customer reactions (emojis), 1,743 customer comments, 3,321 customer shares and 88,126 page followers were observed. According to this, the interaction rate is 170.22 and indicates the average number of interactions per 100 followers of the site, which is slightly higher but still relatively low.",
+      "formatting": [],
+      "path": "blocks[52]"
+    },
+    {
+      "id": 64,
+      "type": "Para",
+      "text": "In previous research, researchers found that social media turned users from passive to active consumers who create content about products and consumption experiences (Bigne et al., 2020). In this case, the page followers of four- and five-star hotel brands in Croatia behave like passive users (lurkers) and tend to read posts and comments, view posted photos or videos and have little engagement with the hotel brand and other page followers.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[53]"
+    },
+    {
+      "id": 65,
+      "type": "Para",
+      "text": "When looking at the frequency analysis of extended positive words, the word beautiful is most frequently mentioned in Facebook comments from four- and five-star hotel brands (35 and 49, respectively). The analysis also showed that Facebook page followers in both hotel categories use almost the same positive words in their comments. Facebook comments of four-star hotel brands contained the word great 35 times, nice 30, best 19, love 26, well 10, happy 16 times. Facebook comments of five-star hotel brand contained the word great 20 times, nice 10, best 41, love 31, well 15 and happy 21 times. Other words most often used in comments are glad, top, awesome, good, amazing, perfect, enjoyed, right, wonderful, fabulous, kindly, stunning, super, top, luxury, thankful, warm, work, recommendation, incredible, joyful, lucky, helped and few more.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[54]"
+    },
+    {
+      "id": 66,
+      "type": "Para",
+      "text": "The frequency analysis also showed that the comments of four-star hotel brands contained more negative words than the comments of five-star hotel brands. The most common negative words in comments on four-star hotel brands are bloody (2), cold (2), hell (2), limited (1), bad (1), bug (1), jealous (1), sad (1), problem (1), worry (1), while the most negative word in the comments on the five-star hotel brands was hard (2), bad (1), blur (1), cheating (1), complaining (1), jealous (1), incomparable (1), nervous (1), sad (1), shame (1), ugh (1).",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[55]"
+    },
+    {
+      "id": 67,
+      "type": "Para",
+      "text": "In order to fulfil the aim of this study, the sentiment analysis was carried out (Graph 3).",
+      "formatting": [],
+      "path": "blocks[56]"
+    },
+    {
+      "id": 68,
+      "type": "Para",
+      "text": "Graph 3: Automatic classification of sentiment polarity of four- and five-star hotel brands",
+      "formatting": [],
+      "path": "blocks[57]"
+    },
+    {
+      "id": 69,
+      "type": "Para",
+      "text": "Source: Authors",
+      "formatting": [],
+      "path": "blocks[58]"
+    },
+    {
+      "id": 70,
+      "type": "Para",
+      "text": "The analysis showed that the observed Facebook comments contain predominantly positive sentiments. Specifically, four-star hotel brand comments contained a total of 81 negative words and 1,245 positive words. Only 5 words had a sentiment value of -5, 8 words had a sentiment value of -4, while the most negative sentiment values receiving a value of -2. In contrast, 735 words received a sentiment value of 3, followed by sentiment value 2 with 264 words, sentiment value 4 with 160 words and the lowest sentiment value 5 with 15 words.",
+      "formatting": [],
+      "path": "blocks[59]"
+    },
+    {
+      "id": 71,
+      "type": "Para",
+      "text": "The analysis of the automatic classification of the sentiment polarity of five-star hotel brands shows that the comments with the values -5 and -4 did not contain negative sentiments. Almost the same number of words contained the sentiment values -3 and -2 (36 and 34 respectively). The distribution of the words with positive values is amounts as for the 4-star hotel brands. The sentiment values contained the most positive words (702), followed by sentiment value 2 (212 words), sentiment value 4 (208 words), sentiment value 1 with 44 words and sentiment value 5 with 10 words.",
+      "formatting": [],
+      "path": "blocks[60]"
+    },
+    {
+      "id": 72,
+      "type": "Para",
+      "text": "In addition, the authors draw word contributions on the sentiments of the comments in four-star hotel brands using the Bing lexicon in Graph 4. The Bing lexicon has created data on the contribution to sentiment and clustered them into \"positive\" and \"negative\" sentiments.",
+      "formatting": [],
+      "path": "blocks[61]"
+    },
+    {
+      "id": 73,
+      "type": "Para",
+      "text": "mark",
+      "formatting": [],
+      "path": "blocks[62]"
+    },
+    {
+      "id": 74,
+      "type": "Para",
+      "text": "Graph 4: Words contribution to positive and negative sentiment using Bing lexicon",
+      "formatting": [],
+      "path": "blocks[63]"
+    },
+    {
+      "id": 75,
+      "type": "Para",
+      "text": "(four-star hotel brands)",
+      "formatting": [],
+      "path": "blocks[64]"
+    },
+    {
+      "id": 76,
+      "type": "Para",
+      "text": "Source: Authors",
+      "formatting": [],
+      "path": "blocks[65]"
+    },
+    {
+      "id": 77,
+      "type": "Para",
+      "text": "As shown in the analysis of 4-star hotels, the words beautiful and great are the most commonly used words, which contributed to the positive sentiment with frequencies of more than 70,000. The smallest contribution to positive sentiment refers to the words bravo and adorable with frequencies of 2,005, and the words welcome, superb, romantic, recommend etc. with frequescies of 4,010. The words limited, cold and hell are words that mostly contributed to the negative sentiment with frequencies of 14,343 and 9,562 respectively.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[66]"
+    },
+    {
+      "id": 78,
+      "type": "Para",
+      "text": "Graph 5: Words contribution to positive and negative sentiment using Bing lexicon",
+      "formatting": [],
+      "path": "blocks[67]"
+    },
+    {
+      "id": 79,
+      "type": "Para",
+      "text": "(five-star hotel brands)",
+      "formatting": [],
+      "path": "blocks[68]"
+    },
+    {
+      "id": 80,
+      "type": "Para",
+      "text": "Source: Authors",
+      "formatting": [],
+      "path": "blocks[69]"
+    },
+    {
+      "id": 81,
+      "type": "Para",
+      "text": "When analysing the contribution to sentiments of five-star hotel brands, the highest contribution to positive sentiment was identified by the words beautiful with a frequency of 98,245, best with a frequency of 82,205 and love with a frequency of 62,155. The lowest frequency of contribution to positive sentiment is identified by the words celebrate, calming, bliss, beloved, attentive, appreciate and adore with frequencies of 2,005.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[70]"
+    },
+    {
+      "id": 82,
+      "type": "Para",
+      "text": "The highest contribution to negative sentiment refers to the words hard (9,562), while the contribution of 4,781 refers to the other negative words such as bad, blur, cheating, complaining, nervous, pity and sad (see Graph 5).",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[71]"
+    },
+    {
+      "id": 83,
+      "type": "Para",
+      "text": "To ensure that the words accurately reflect the sentiments, the validation was achieved by analysing the Facebook comments of the hotel brands by sentiment polarity:",
+      "formatting": [],
+      "path": "blocks[72]"
+    },
+    {
+      "id": 84,
+      "type": "BulletList",
+      "text": "Positive sentiments",
+      "formatting": [],
+      "path": "blocks[73]"
+    },
+    {
+      "id": 85,
+      "type": "Para",
+      "text": "Positive sentiments",
+      "formatting": [],
+      "path": "blocks[73].content[0][0]"
+    },
+    {
+      "id": 86,
+      "type": "BlockQuote",
+      "text": "[1] Our most favourite hotel by far... adore Dubrovnik hotel, adore Zagreb... what’s not to love about beautiful Croatia...[2] A beautiful hotel with super friendly staff who gave us a great welcome and looked after us very well on our stay. This hotel has got it so right! Hope to return soon![3] Great hotel great staff great everything ❤️[4] Stayed there in June 2019... loved my stay #needtocomeback[5] Love staying here, best hotel in Zagreb and close to everything you need ❤️[6] Simply the best!!![7] It’s a gorgeous pool with lovely views across the bay to the old Venetian town of Trogir.☀️[8] Absolutely beautiful place enjoyed it so much[9] Ah, a great location for a perfect summer vacation. See you. :) And merry Christmas to you too![10] Yes, now it is the second time and its fantastic.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[74]"
+    },
+    {
+      "id": 87,
+      "type": "Para",
+      "text": "[1] Our most favourite hotel by far... adore Dubrovnik hotel, adore Zagreb... what’s not to love about beautiful Croatia...",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[74].content[0]"
+    },
+    {
+      "id": 88,
+      "type": "Para",
+      "text": "[2] A beautiful hotel with super friendly staff who gave us a great welcome and looked after us very well on our stay. This hotel has got it so right! Hope to return soon!",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[74].content[1]"
+    },
+    {
+      "id": 89,
+      "type": "Para",
+      "text": "[3] Great hotel great staff great everything ❤️",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[74].content[2]"
+    },
+    {
+      "id": 90,
+      "type": "Para",
+      "text": "[4] Stayed there in June 2019... loved my stay #needtocomeback",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[74].content[3]"
+    },
+    {
+      "id": 91,
+      "type": "Para",
+      "text": "[5] Love staying here, best hotel in Zagreb and close to everything you need ❤️",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[74].content[4]"
+    },
+    {
+      "id": 92,
+      "type": "Para",
+      "text": "[6] Simply the best!!!",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[74].content[5]"
+    },
+    {
+      "id": 93,
+      "type": "Para",
+      "text": "[7] It’s a gorgeous pool with lovely views across the bay to the old Venetian town of Trogir.☀️",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[74].content[6]"
+    },
+    {
+      "id": 94,
+      "type": "Para",
+      "text": "[8] Absolutely beautiful place enjoyed it so much",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[74].content[7]"
+    },
+    {
+      "id": 95,
+      "type": "Para",
+      "text": "[9] Ah, a great location for a perfect summer vacation. See you. :) And merry Christmas to you too!",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[74].content[8]"
+    },
+    {
+      "id": 96,
+      "type": "Para",
+      "text": "[10] Yes, now it is the second time and its fantastic.",
+      "formatting": [],
+      "path": "blocks[74].content[9]"
+    },
+    {
+      "id": 97,
+      "type": "BulletList",
+      "text": "Negative sentiments",
+      "formatting": [],
+      "path": "blocks[75]"
+    },
+    {
+      "id": 98,
+      "type": "Para",
+      "text": "Negative sentiments",
+      "formatting": [],
+      "path": "blocks[75].content[0][0]"
+    },
+    {
+      "id": 99,
+      "type": "BlockQuote",
+      "text": "[1] Is the contest limited to only 1 photo/participant? I can´t find this in terms&conditions[2] Bloody hell time goes fast[3] And to dam cold to actually get in the water[4] Ashleigh M. depressing!!!!![5] Sexistic adv made by ignorant marketers. NOT your style. Think deeper[6] I stayed at the hotel a few years ago. There's a parking problem[7] It's always hard to leave[8] Such a beautiful place. But a real shame you don't allow non-residents to experience the beauty or sit outside your lovely bar area with a coffee of a morning or a drink of an evening[9] What a pity there's no floating class this week! We would have loved to try it![10] Oh, you SO deserve this treat! So happy for you. I’m in recovery... trying to get doc to sign-off paperwork so I can leave the hospital! Ugh...",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[76]"
+    },
+    {
+      "id": 100,
+      "type": "Para",
+      "text": "[1] Is the contest limited to only 1 photo/participant? I can´t find this in terms&conditions",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[76].content[0]"
+    },
+    {
+      "id": 101,
+      "type": "Para",
+      "text": "[2] Bloody hell time goes fast",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[76].content[1]"
+    },
+    {
+      "id": 102,
+      "type": "Para",
+      "text": "[3] And to dam cold to actually get in the water",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[76].content[2]"
+    },
+    {
+      "id": 103,
+      "type": "Para",
+      "text": "[4] Ashleigh M. depressing!!!!!",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[76].content[3]"
+    },
+    {
+      "id": 104,
+      "type": "Para",
+      "text": "[5] Sexistic adv made by ignorant marketers. NOT your style. Think deeper",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[76].content[4]"
+    },
+    {
+      "id": 105,
+      "type": "Para",
+      "text": "[6] I stayed at the hotel a few years ago. There's a parking problem",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[76].content[5]"
+    },
+    {
+      "id": 106,
+      "type": "Para",
+      "text": "[7] It's always hard to leave",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[76].content[6]"
+    },
+    {
+      "id": 107,
+      "type": "Para",
+      "text": "[8] Such a beautiful place. But a real shame you don't allow non-residents to experience the beauty or sit outside your lovely bar area with a coffee of a morning or a drink of an evening",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[76].content[7]"
+    },
+    {
+      "id": 108,
+      "type": "Para",
+      "text": "[9] What a pity there's no floating class this week! We would have loved to try it!",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[76].content[8]"
+    },
+    {
+      "id": 109,
+      "type": "Para",
+      "text": "[10] Oh, you SO deserve this treat! So happy for you. I’m in recovery... trying to get doc to sign-off paperwork so I can leave the hospital! Ugh...",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[76].content[9]"
+    },
+    {
+      "id": 110,
+      "type": "Para",
+      "text": "5. conclusion",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[77]"
+    },
+    {
+      "id": 111,
+      "type": "Para",
+      "text": "Brand communication on social networks has a significant impact on customers' emotional reactions. Nowadays, it is common for customers to publicly express their thoughts and feelings on social media platforms. Therefore, it is essential for companies, especially hotels, to efficiently analyse customers' opinions and use them to design their future communication strategies.The purpose of the study was to provide a general descriptive overview of comments posted by Facebook page followers to identify specific textual attributes of hotel brand posts on social network site and to apply the sentiment analysis to identify and compare the feelings and attitudes of customers towards the staff, services and products that hotel brands promote by posting messages on Facebook pages. New insights were gained by reviewing the activity of hotel brand followers and the sentiment of hotel brand comments on Facebook. The advantage of applied sentiment analysis can be reflected in the fact that it enables researchers and practitioners to exponentially update user-generated content on social media platforms.",
+      "formatting": [],
+      "path": "blocks[78]"
+    },
+    {
+      "id": 112,
+      "type": "Para",
+      "text": "This research included an integrated framework to collect, preprocess data, extract sentiment teatures from Facebook posts, classify information and visualize the sentiment results. The results of the sentiment analysis indicated that the sentiment was more positive than negative, which is not surprising, as hotel brands strive to present themselves as positively as possible to draw customers' attention to booking and returning to their hotels. Comparing the contents of both hotel categories in terms of Facebook comments, it can be concluded that there was no significant difference in content and sentiments. The extracted positive words refer to location, service, facilities, image, reservation, circumstances, staff, etc. The negative words mostly refer to individual cases related to the experience of the service and the tourist offer. Apart from the fact that every hotel brand tries to achieve guest satisfaction with its services and offers, in this case only a small number of comments are identified with negative sentiments. Furthermore, the analysis reveald that the four- and five-star hotel brand Facebook pages differ slightly from the activity perspective in terms of the number of likes, comments, and shares. It is interesting to note that the majority of analysed followers of Croatian hotel brand pages are lurkers (passive users) who view posted content and read comments on posts, but rarely or never actively interact (respond, comment or share). This raises the question of whether hotel Facebook content managers are using appropriate brand communication strategies. Research by Kusumasondjaja (2018) found that social media users are more likely to respond positively when the message is created in a conversational or interactive approach, while they avoid interacting with brand content created in a self-oriented style.",
+      "formatting": [],
+      "path": "blocks[79]"
+    },
+    {
+      "id": 113,
+      "type": "Para",
+      "text": "The results offer meaningful implications for interactive marketing practitioners and hotel management in general, online consultants, social media site operators and academics. The literature review in this study established the relevance of the given topic and contributed to the state-of-the-art of qualitative research in the field of tourism and hospitality in social media. From a practical point of view, the analysis of large amounts of data and involvement in social media are becoming increasingly relevant to consumer behaviour, customer engagement, changes in brand awareness and the growth of electronic word of mouth (eWOM), but also have a significant impact on the attitudes of newcomers to the business. It appears that practitioners in online media and in the tourism and hotel industry play a crucial role in encouraging and facilitating customer engagement. This study can help managers look beyond hotel ratings to the sentiments customers have about hotels on social media sites. Human language can express emotions that qualitative ratings cannot capture. Hotel brands and marketers should focus on increasing the number of their Facebook followers, paying attention to the social influence of Facebook pages, converting passive users into active users to increase interaction rates and brand awareness, and responding to both positive and negative online comments to improve and maintain their image and respond to customer needs. In addition, hotel managers and marketers should hire staff trained in the use of open source software and programming languages such as R so that they can develop algorithms that best suit their needs and allow them to make the most of valuable, freely available and up-to-date data. The application of sentiment analysis can suitably provide operational and strategic improvements. The real guest experience data provides a more general and truthful interpretation than perceived data from a survey. In addition, the daily application of visual and multimedia analytics could provide an essential tool for risk control and promotion. This indicated that the crucial role of the service provider in creating an environment in which interaction and exchange can take place successfully (Grönroos, 2008). It should be emphasized that no similar studies have been identified that directly contribute to Croatian hotel industry and serve as a basis for further analysis in this area.",
+      "formatting": [],
+      "path": "blocks[80]"
+    },
+    {
+      "id": 114,
+      "type": "Para",
+      "text": "This study has several limitations. The results cannot be generalised, as only a total of 25 four- and five-star hotel brands were included in the study. The current study takes into account only one social media platform and comments written in English, German and Italian. The comments of several platforms should be analysed and compared with different algorithms and lexicons supporting several critical languages such as Croatian. Therefore, further studies should address these limitations in order to expand the results. The application of sentiment analysis faces several challenges mentioned in this study. Sometimes users express their opinions in a sarcastic way that is difficult to detect. Despite these limitations, this study provided meaningful results by applying a powerful tool for understanding consumer sentiments.",
+      "formatting": [],
+      "path": "blocks[81]"
+    },
+    {
+      "id": 115,
+      "type": "Para",
+      "text": "ACKNOWLEDGEMENT",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[82]"
+    },
+    {
+      "id": 116,
+      "type": "Para",
+      "text": "This paper is the result of the scientific project „Analysis of human and corporate voice of tone on social media in hotel industry“ which is supported by the University of Rijeka (Project No. ZIP-UNIRI-116-5-19)",
+      "formatting": [],
+      "path": "blocks[83]"
+    },
+    {
+      "id": 117,
+      "type": "Para",
+      "text": "REFERENCES",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[84]"
+    },
+    {
+      "id": 118,
+      "type": "Para",
+      "text": "Alalwan, A. A. et al. (2017) ‘Social media in marketing: A review and analysis of the existing literature’, Telematics and Informatics. Elsevier Ltd, pp. 1177–1190. https://doi.org/10.1016/j.tele.2017.05.008.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[85]"
+    },
+    {
+      "id": 119,
+      "type": "Para",
+      "text": "Alhabash, S., Mundel, J. and Hussain, S. A. (2017) ‘Social Media Advertising: Unraveling the Mystery Box’, in Rodgers, S. and Thorson, E. (eds) Digital Advertising: theory and Researcher. New York: Routledge, pp. 285–299. https://doi.org/10.4324/9781315623252-16.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[86]"
+    },
+    {
+      "id": 120,
+      "type": "Para",
+      "text": "Aral, S. and Walker, D. (2014) ‘Tie strength, embeddedness, and social influence: A large-scale networked experiment’, Management Science, 60(6), pp. 1352–1370. https://doi.org/10.1287/mnsc.2014.1936.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[87]"
+    },
+    {
+      "id": 121,
+      "type": "Para",
+      "text": "Ashley, C. and Tuten, T. (2014) ‘Creative Strategies in Social Media Marketing: An Exploratory Study of Branded Social Content and Consumer Engagement’, Psychology & Marketing, 32(1), pp. 15–27. https://doi.org/10.1002/mar.20761.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[88]"
+    },
+    {
+      "id": 122,
+      "type": "Para",
+      "text": "Atwood, M. and Morosan, C. (2015) ‘An investigation of the persuasive effects of frm-consumer communication dyads using facebook’, Worldwide Hospitality and Tourism Themes. Emerald Group Publishing Ltd., 7(3), pp. 295–313. https://doi.org/10.1108/WHATT-03-2015-0015.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[89]"
+    },
+    {
+      "id": 123,
+      "type": "Para",
+      "text": "Bigne, E. et al. (2020) ‘Brand love is all around: loyalty behaviour, active and passive social media users’, Current Issues in Tourism. Taylor & Francis, 23(13), pp. 1613–1630. https://doi.org/10.1080/13683500.2019.1631760.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[90]"
+    },
+    {
+      "id": 124,
+      "type": "Para",
+      "text": "Blichfeldt, B. S. and Smed, K. M. (2015) ‘“Do it to Denmark’: a case study on viral processes in marketing messages’, Journal of Vacation Marketing. SAGE Publications Ltd, 21(3), pp. 289–301. https://doi.org/10.1177/1356766715573652.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[91]"
+    },
+    {
+      "id": 125,
+      "type": "Para",
+      "text": "Cervellon, M.-C. and Galipienzo, D. (2015) ‘Facebook Pages Content, Does it Really Matter? Consumers’ Responses to Luxury Hotel Posts with Emotional and Informational Content’, Journal of Travel & Tourism Marketing. Routledge, 32(4), pp. 428–437. https://doi.org/10.1080/10548408.2014.904260.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[92]"
+    },
+    {
+      "id": 126,
+      "type": "Para",
+      "text": "Chan, N. L. and Guillet, B. D. (2011) ‘Investigation of social media marketing: How does the hotel industry in hong kong perform in marketing on social media websites?’, Journal of Travel and Tourism Marketing. Taylor & Francis Group, 28(4), pp. 345–368. https://doi.org/10.1080/10548408.2011.571571.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[93]"
+    },
+    {
+      "id": 127,
+      "type": "Para",
+      "text": "Chang, Y. C., Ku, C. H. and Chen, C. H. (2019) ‘Social media analytics: Extracting and visualizing Hilton hotel ratings and reviews from TripAdvisor’, International Journal of Information Management. Elsevier Ltd, 48, pp. 263–279. https://doi.org/10.1016/j.ijinfomgt.2017.11.001.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[94]"
+    },
+    {
+      "id": 128,
+      "type": "Para",
+      "text": "Chen, Y. S., Chen, L. H. and Takama, Y. (2016) ‘Proposal of LDA-Based Sentiment Visualization of Hotel Reviews’, Proceedings - 15th IEEE International Conference on Data Mining Workshop, ICDMW 2015, pp. 687–693. https://doi.org/10.1109/ICDMW.2015.72.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[95]"
+    },
+    {
+      "id": 129,
+      "type": "Para",
+      "text": "Choi, E.-K. C. et al. (2016) ‘Social Media Marketing: Applying the Uses and Gratifications Theory in the Hotel Industry’, Journal of Hospitality Marketing & Management. Routledge, 25(7), pp. 771–796. https://doi.org/10.1080/19368623.2016.1100102.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[96]"
+    },
+    {
+      "id": 130,
+      "type": "Para",
+      "text": "Christou, E. (2015) ‘Branding Social Media in the Travel Industry’, Procedia - Social and Behavioral Sciences. Elsevier BV, 175, pp. 607–614. https://doi.org/10.1016/j.sbspro.2015.01.1244.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[97]"
+    },
+    {
+      "id": 131,
+      "type": "Para",
+      "text": "Chu, S. C., Deng, T. and Cheng, H. (2020) ‘The role of social media advertising in hospitality, tourism and travel: a literature review and research agenda’, International Journal of Contemporary Hospitality Management, 32(11), pp. 3419–3438. https://doi.org/10.1108/IJCHM-05-2020-0480.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[98]"
+    },
+    {
+      "id": 132,
+      "type": "Para",
+      "text": "Erevelles, S., Fukawa, N. and Swayne, L. (2016) ‘Big Data consumer analytics and the transformation of marketing’, Journal of Business Research. Elsevier Inc., 69(2), pp. 897–904. https://doi.org/10.1016/j.jbusres.2015.07.001.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[99]"
+    },
+    {
+      "id": 133,
+      "type": "Para",
+      "text": "Forgacs, G. (2003) ‘Brand asset equilibrium in hotel management’, International Journal of Contemporary Hospitality Management. MCB UP Ltd, 15(6), pp. 340–342. https://doi.org/10.1108/09596110310488203.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[100]"
+    },
+    {
+      "id": 134,
+      "type": "Para",
+      "text": "Geetha, M., Singha, P. and Sinha, S. (2017) ‘Relationship between customer sentiment and online customer ratings for hotels - An empirical analysis’, Tourism Management. Elsevier Ltd, 61, pp. 43–54. https://doi.org/10.1016/j.tourman.2016.12.022.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[101]"
+    },
+    {
+      "id": 135,
+      "type": "Para",
+      "text": "Gnizy, I. (2019) ‘Big data and its strategic path to value in international firms’, International Marketing Review, 36(3), pp. 318–341. https://doi.org/10.1108/IMR-09-2018-0249.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[102]"
+    },
+    {
+      "id": 136,
+      "type": "Para",
+      "text": "Grönroos, C. (2008) ‘Service logic revisited: Who creates value? And who co-creates?’, European Business Review. Emerald Group Publishing Limited, 20(4), pp. 298–314. https://doi.org/10.1108/09555340810886585.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[103]"
+    },
+    {
+      "id": 137,
+      "type": "Para",
+      "text": "Gruss, R., Kim, E. and Abrahams, A. (2020) ‘Engaging Restaurant Customers on Facebook: The Power of Belongingness Appeals on Social Media’, Journal of Hospitality and Tourism Research, 44(2), pp. 201–228. https://doi.org/10.1177/1096348019892071.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[104]"
+    },
+    {
+      "id": 138,
+      "type": "Para",
+      "text": "Hollebeek, L. D., Glynn, M. S. and Brodie, R. J. (2014) ‘Consumer brand engagement in social media: Conceptualization, scale development and validation’, Journal of Interactive Marketing. Elsevier B.V., 28(2), pp. 149–165. https://doi.org/10.1016/j.intmar.2013.12.002.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[105]"
+    },
+    {
+      "id": 139,
+      "type": "Para",
+      "text": "Hutter, K. et al. (2013) ‘The impact of user interactions in social media on brand awareness and purchase intention: the case of MINI on Facebook’, Journal of Product & Brand Management, pp. 342–351. https://doi.org/10.1108/JPBM-05-2013-0299.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[106]"
+    },
+    {
+      "id": 140,
+      "type": "Para",
+      "text": "Kang, J., Tang, L. and Fiore, A. M. (2014) ‘Enhancing consumer-brand relationships on restaurant Facebook fan pages: Maximizing consumer benefits and increasing active participation’, International Journal of Hospitality Management. Pergamon, 36, pp. 145–155. https://doi.org/10.1016/j.ijhm.2013.08.015.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[107]"
+    },
+    {
+      "id": 141,
+      "type": "Para",
+      "text": "Kaplan, A. M. and Haenlein, M. (2010) ‘Users of the world, unite! The challenges and opportunities of Social Media’, Business Horizons. Elsevier, 53(1), pp. 59–68. https://doi.org/10.1016/j.bushor.2009.09.003.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[108]"
+    },
+    {
+      "id": 142,
+      "type": "Para",
+      "text": "Kim, B., Yoo, M. and Yang, W. (2019) ‘Online Engagement Among Restaurant Customers: The Importance of Enhancing Flow for Social Media Users’, Journal of Hospitality & Tourism Research, 44(2), pp. 252–277. https://doi.org/10.1177/1096348019887202.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[109]"
+    },
+    {
+      "id": 143,
+      "type": "Para",
+      "text": "Knoll, J. (2016) ‘Advertising in social media: A review of empirical evidence’, International Journal of Advertising. Taylor & Francis, 35(2), pp. 266–300. https://doi.org/10.1080/02650487.2015.1021898.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[110]"
+    },
+    {
+      "id": 144,
+      "type": "Para",
+      "text": "Kumar, V. and Mirchandani, R. (2012) ‘Increasing the ROI of Social Media Marketing’, MIT Sloan Management, 54(1), p. 55. Available at: https://sloanreview.mit.edu/article/increasing-the-roi-of-social-media-marketing/ (Accessed: 7 November 2020).",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[111]"
+    },
+    {
+      "id": 145,
+      "type": "Para",
+      "text": "Kusumasondjaja, S. (2018) ‘The roles of message appeals and orientation on social media brand communication effectiveness: An evidence from Indonesia’, Asia Pacific Journal of Marketing and Logistics. Emerald Group Publishing Ltd., 30(4), pp. 1135–1158. https://doi.org/10.1108/APJML-10-2017-0267.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[112]"
+    },
+    {
+      "id": 146,
+      "type": "Para",
+      "text": "Kwartler, T. (2017) Text Mining in Practice with R, Text Mining in Practice with R. Chichester, UK: John Wiley & Sons, Ltd. https://doi.org/10.1002/9781119282105.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[113]"
+    },
+    {
+      "id": 147,
+      "type": "Para",
+      "text": "Kwok, L. and Yu, B. (2013) ‘Spreading Social Media Messages on Facebook: An Analysis of Restaurant Business-to-Consumer Communications’, Cornell Hospitality Quarterly, 54(1), pp. 84–94. https://doi.org/10.1177/1938965512458360.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[114]"
+    },
+    {
+      "id": 148,
+      "type": "Para",
+      "text": "Ladhari, R. and Michaud, M. (2015) ‘EWOM effects on hotel booking intentions, attitudes, trust, and website perceptions’, International Journal of Hospitality Management. Elsevier Ltd, 46, pp. 36–45. https://doi.org/10.1016/j.ijhm.2015.01.010.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[115]"
+    },
+    {
+      "id": 149,
+      "type": "Para",
+      "text": "Lee, W., Xiong, L. and Hu, C. (2012) ‘The effect of Facebook users’ arousal and valence on intention to go to the festival: Applying an extension of the technology acceptance model’, International Journal of Hospitality Management. Pergamon, 31(3), pp. 819–827. https://doi.org/10.1016/j.ijhm.2011.09.018.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[116]"
+    },
+    {
+      "id": 150,
+      "type": "Para",
+      "text": "Leung, D. et al. (2013) ‘Social Media in Tourism and Hospitality: A Literature Review’, Journal of Travel and Tourism Marketing, 30(1–2), pp. 3–22. https://doi.org/10.1080/10548408.2013.750919.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[117]"
+    },
+    {
+      "id": 151,
+      "type": "Para",
+      "text": "Leung, X., Tanford, S. and Jiang, L. (2017) ‘Is a picture really worth a thousand words?: An experiment on hotel Facebook message effectiveness’, Journal of Hospitality and Tourism Technology. Emerald Group Publishing Ltd., 8(1), pp. 19–38. https://doi.org/10.1108/JHTT-08-2016-0039.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[118]"
+    },
+    {
+      "id": 152,
+      "type": "Para",
+      "text": "Leung, X. Y. (2019) ‘Do destionation Facebook pages increase fan’s visit intention? A logitudinal study’, Journal of Hospitality and Tourism Technology, 10(2), pp. 205–218. https://doi.org/10.1108/JHTT-06-2018-0041.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[119]"
+    },
+    {
+      "id": 153,
+      "type": "Para",
+      "text": "Leung, X. Y., Bai, B. and Erdem, M. (2017) ‘Hotel social media marketing: a study on message strategy and its effectiveness’, Journal of Hospitality and Tourism Technology. Emerald Group Publishing Ltd., 8(2), pp. 239–255. https://doi.org/10.1108/JHTT-02-2017-0012.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[120]"
+    },
+    {
+      "id": 154,
+      "type": "Para",
+      "text": "Leung, X. Y. and Tanford, S. (2016) ‘What Drives Facebook Fans to “Like” Hotel Pages: A Comparison of Three Competing Models’, Journal of Hospitality Marketing & Management. Routledge, 25(3), pp. 314–345. https://doi.org/10.1080/19368623.2015.1014125.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[121]"
+    },
+    {
+      "id": 155,
+      "type": "Para",
+      "text": "Levy, S. E., Duan, W. and Boo, S. (2013) ‘An Analysis of One-Star Online Reviews and Responses in the Washington, D.C., Lodging Market’, Cornell Hospitality Quarterly, 54(1), pp. 49–63. https://doi.org/10.1177/1938965512464513.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[122]"
+    },
+    {
+      "id": 156,
+      "type": "Para",
+      "text": "Li, F., Larimo, J. and Leonidou, L. C. (2020) ‘Social media marketing strategy: definition, conceptualization, taxonomy, validation, and future agenda’, Journal of the Academy of Marketing Science, 49, pp. 51–70. https://doi.org/10.1007/s11747-020-00733-3.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[123]"
+    },
+    {
+      "id": 157,
+      "type": "Para",
+      "text": "Libai, B. et al. (2010) ‘Customer-to-customer interactions: Broadening the scope of word of mouth research’, Journal of Service Research, 13(3), pp. 267–282. https://doi.org/10.1177/1094670510375600.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[124]"
+    },
+    {
+      "id": 158,
+      "type": "Para",
+      "text": "Lies, J. and Fuß, S. (2019) ‘Factors influencing the success of social media posts: A quantitative analysis of over 60 million Facebook posts’, Journal of Digital and Social Media Marketing, 7(2), pp. 137–147.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[125]"
+    },
+    {
+      "id": 159,
+      "type": "Para",
+      "text": "Lim, Y., Chung, Y. and Weaver, P. A. (2012) ‘The impact of social media on destination branding: Consumer-generated videos versus destination marketer-generated videos’, Journal of Vacation Marketing. SAGE PublicationsSage UK: London, England, 18(3), pp. 197–206. https://doi.org/10.1177/1356766712449366.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[126]"
+    },
+    {
+      "id": 160,
+      "type": "Para",
+      "text": "Line, N. D. and Runyan, R. C. (2012) ‘Hospitality marketing research: Recent trends and future directions’, International Journal of Hospitality Management. Pergamon, 31(2), pp. 477–488. https://doi.org/10.1016/j.ijhm.2011.07.006.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[127]"
+    },
+    {
+      "id": 161,
+      "type": "Para",
+      "text": "López Barbosa, R. R., Sánchez-Alonso, S. and Sicilia-Urban, M. A. (2015) ‘Evaluating hotels rating prediction based on sentiment analysis services’, Aslib Journal of Information Management, 67(4), pp. 392–407. https://doi.org/10.1108/AJIM-01-2015-0004.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[128]"
+    },
+    {
+      "id": 162,
+      "type": "Para",
+      "text": "Luo, J., Hunag, S. S. and Wang, R. (2020) ‘A fine-grained sentiment analysis of online guest reviews of economy hotels in China’, Journal of Hospitality Marketing & Management, 30(1), pp. 71–95. https://doi.org/10.1080/19368623.2020.1772163.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[129]"
+    },
+    {
+      "id": 163,
+      "type": "Para",
+      "text": "Ma, E., Cheng, M. and Hsiao, A. (2018) ‘Sentiment analysis – a review and agenda for future research in hospitality contexts’, International Journal of Contemporary Hospitality Management, 30(11), pp. 3287–3308. https://doi.org/10.1108/IJCHM-10-2017-0704.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[130]"
+    },
+    {
+      "id": 164,
+      "type": "Para",
+      "text": "Ministry of Tourism and Sport of the Republic of Croatia (2020a) 21 million tourists visit Croatia in 2019, a 5% increase. Available at: https://mint.gov.hr/news-11455/21-million-tourists-visit-croatia-in-2019-a-5-increase/20800 (Accessed: 30 October 2020).",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[131]"
+    },
+    {
+      "id": 165,
+      "type": "Para",
+      "text": "Ministry of Tourism and Sport of the Republic of Croatia (2020b) Arhiva 2020, Popis kategoriziranih turičkih objekata u Republici Hrvatskoj. Available at: https://mint.gov.hr/pristup-informacijama/kategorizacija-11512/arhiva-11516/11516 (Accessed: 5 March 2021).",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[132]"
+    },
+    {
+      "id": 166,
+      "type": "Para",
+      "text": "Moro, S. and Rita, P. (2018) ‘Brand strategies in social media in hospitality and tourism’, International Journal of Contemporary Hospitality Management, 30(7), pp. 343–364. https://doi.org/10.1108/IJCHM-07-2016-0340.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[133]"
+    },
+    {
+      "id": 167,
+      "type": "Para",
+      "text": "Muk, A. and Chung, C. (2014) ‘Driving Consumers to Become Fans of Brand Pages: A Theoretical Framework’, Journal of Interactive Advertising. Informa UK Limited, 14(1), pp. 1–10. https://doi.org/10.1080/15252019.2014.880828.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[134]"
+    },
+    {
+      "id": 168,
+      "type": "Para",
+      "text": "Mušanović, J. (2020) ‘Modeliranje utjecaja ugleda turističke destinacije prisutnog u društvenim medijima na zadovoljstvo turista’, Zbornik Veleučilišta u Rijeci. Veleučilište u Rijeci, 8(1), pp. 77–101. https://doi.org/10.31784/zvr.8.1.12.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[135]"
+    },
+    {
+      "id": 169,
+      "type": "Para",
+      "text": "Nusair, K. (2020) ‘Developing a comprehensive life cycle framework for social media research in hospitality and tourism’, International Journal of Contemporary Hospitality Management, 32(3), pp. 1041–1066. https://doi.org/10.1108/IJCHM-09-2019-0777.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[136]"
+    },
+    {
+      "id": 170,
+      "type": "Para",
+      "text": "Nusair, K. K. et al. (2013) ‘Generation Y travelers’ commitment to online social network websites’, Tourism Management. Pergamon, 35, pp. 13–22. https://doi.org/10.1016/j.tourman.2012.05.005.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[137]"
+    },
+    {
+      "id": 171,
+      "type": "Para",
+      "text": "Park, E. et al. (2020) ‘Understanding customers’ hotel revisiting behaviour: a sentiment analysis of online feedback reviews’, Current Issues in Tourism, 23(5), pp. 605–611. https://doi.org/10.1080/13683500.2018.1549025.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[138]"
+    },
+    {
+      "id": 172,
+      "type": "Para",
+      "text": "Pekar, V. and Ou, S. (2008) ‘Discovery of subjective evaluations of product features in hotel reviews’, Journal of Vacation Marketing, 14(2), pp. 145–155. https://doi.org/10.1177/1356766707087522.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[139]"
+    },
+    {
+      "id": 173,
+      "type": "Para",
+      "text": "Peters, K. et al. (2013) ‘Social media metrics - A framework and guidelines for managing social media’, Journal of Interactive Marketing. Elsevier B.V., 27(4), pp. 281–298. https://doi.org/10.1016/j.intmar.2013.09.007.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[140]"
+    },
+    {
+      "id": 174,
+      "type": "Para",
+      "text": "Pütter, M. (2017) ‘The Impact of Social Media on Consumer Buying Intention’, Journal of International Business Research and Marketing, 3(1), pp. 7–13. http://dx.doi.org/10.18775/jibrm.1849-8558.2015.31.3001.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[141]"
+    },
+    {
+      "id": 175,
+      "type": "Para",
+      "text": "Rambocas, M. and Pacheco, B. G. (2018) ‘Online sentiment analysis in marketing research: a review’, Journal of Research in Interactive Marketing, 12(2), pp. 146–163. https://doi.org/10.1108/JRIM-05-2017-0030.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[142]"
+    },
+    {
+      "id": 176,
+      "type": "Para",
+      "text": "Shi, H. X. and Li, X. J. (2011) ‘A sentiment analysis model for hotel reviews based on supervised learning’, Proceedings - International Conference on Machine Learning and Cybernetics, 3, pp. 950–954. hhttps:// 10.1109/ICMLC.2011.6016866.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[143]"
+    },
+    {
+      "id": 177,
+      "type": "Para",
+      "text": "So, K. K. F. et al. (2016) ‘The Role of Customer Engagement in Building Consumer Loyalty to Tourism Brands’, Journal of Travel Research, 55(1), pp. 64–78. https://doi.org/10.1177/0047287514541008.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[144]"
+    },
+    {
+      "id": 178,
+      "type": "Para",
+      "text": "So, K. K. F. and Li, X. (2020) ‘Customer Engagement in Hospitality and Tourism Services’, Journal of Hospitality and Tourism Research, 44(2), pp. 171–177. https://doi.org/10.1177/1096348019900010.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[145]"
+    },
+    {
+      "id": 179,
+      "type": "Para",
+      "text": "Su, N., Reynolds, D. and Sun, B. (2015) ‘How to make your Facebook posts attractive: A case study of a leading budget hotel brand fan page’, International Journal of Contemporary Hospitality Management. Emerald Group Publishing Ltd., 27(8), pp. 1772–1790. https://doi.org/10.1108/IJCHM-06-2014-0302.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[146]"
+    },
+    {
+      "id": 180,
+      "type": "Para",
+      "text": "Verlegh, P. W. J. et al. (2013) ‘Receiver responses to rewarded referrals: The motive inferences framework’, Journal of the Academy of Marketing Science, 41(6), pp. 669–682. https://doi.org/10.1007/s11747-013-0327-8.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[147]"
+    },
+    {
+      "id": 181,
+      "type": "Para",
+      "text": "Wang, C. (Renee) and Kubickova, M. (2017) ‘The impact of engaged users on eWOM of hotel Facebook page’, Journal of Hospitality and Tourism Technology. Emerald Group Publishing Ltd., 8(2), pp. 190–204. https://doi.org/10.1108/JHTT-09-2016-0056.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[148]"
+    },
+    {
+      "id": 182,
+      "type": "Para",
+      "text": "Wang, S. and Lehto, X. (2020) ‘The Interplay of Travelers’ Psychological Distance, Language Abstraction, and Message Appeal Type in Social Media Advertising’, Journal of Travel Research, 59(8), pp. 1430–1446. https://doi.org/10.1177/0047287519880000.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[149]"
+    },
+    {
+      "id": 183,
+      "type": "Para",
+      "text": "Zhang, B. and Provost, E. M. (2018) ‘Automatic recognition of self-reported and perceived emotions’, in Multimodal Behavior Analysis in the Wild: Advances and Challenges. Elsevier Ltd, pp. 443–470. https://doi.org/10.1016/B978-0-12-814601-9.00027-4.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[150]"
+    },
+    {
+      "id": 184,
+      "type": "Para",
+      "text": "",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[151]"
+    },
+    {
+      "id": 185,
+      "type": "Table",
+      "text": "Creative Commons LicenseIzvorni znanstveni radhttps://doi.org/10.31784/zvr.9.1.3Creative Commons Attribution –NonCommercial 4.0 International LicenseDatum primitka rada: 30. 11. 2020.Datum prihvaćanja rada: 12. 3. 2021.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[152]"
+    },
+    {
+      "id": 186,
+      "type": "Para",
+      "text": "Creative Commons License",
+      "formatting": [],
+      "path": "blocks[152].content[3][1][0][1][0][4][0]"
+    },
+    {
+      "id": 187,
+      "type": "Para",
+      "text": "Izvorni znanstveni rad",
+      "formatting": [],
+      "path": "blocks[152].content[3][1][0][1][1][4][0]"
+    },
+    {
+      "id": 188,
+      "type": "Para",
+      "text": "https://doi.org/10.31784/zvr.9.1.3",
+      "formatting": [],
+      "path": "blocks[152].content[3][1][0][1][1][4][1]"
+    },
+    {
+      "id": 189,
+      "type": "BlockQuote",
+      "text": "Creative Commons Attribution –NonCommercial 4.0 International License",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[152].content[4][0][3][0][1][0][4][0]"
+    },
+    {
+      "id": 190,
+      "type": "Para",
+      "text": "Creative Commons Attribution –",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[152].content[4][0][3][0][1][0][4][0].content[0]"
+    },
+    {
+      "id": 191,
+      "type": "Para",
+      "text": "NonCommercial 4.0 International License",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[152].content[4][0][3][0][1][0][4][0].content[1]"
+    },
+    {
+      "id": 192,
+      "type": "Para",
+      "text": "Datum primitka rada: 30. 11. 2020.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[152].content[4][0][3][0][1][1][4][0]"
+    },
+    {
+      "id": 193,
+      "type": "Para",
+      "text": "Datum prihvaćanja rada: 12. 3. 2021.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[152].content[4][0][3][0][1][1][4][1]"
+    },
+    {
+      "id": 194,
+      "type": "Para",
+      "text": "SENTIMENTALNA ANALIZA SADRŽAJA DRUŠTVENIH MEDIJA HRVATSKE HOTELSKE INDUSTRIJE",
+      "formatting": [],
+      "path": "blocks[153]"
+    },
+    {
+      "id": 195,
+      "type": "Para",
+      "text": "Jelena Mušanović",
+      "formatting": [],
+      "path": "blocks[154]"
+    },
+    {
+      "id": 196,
+      "type": "Para",
+      "text": "Dr. sc., poslijedoktorandica, Sveučilište u Rijeci, Fakultet za menadžment u turizmu i ugostiteljstvu, Primorska 42, 51 410 Opatija, Hrvatska; e-mail: jelenak@fthm.hr",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[155]"
+    },
+    {
+      "id": 197,
+      "type": "Para",
+      "text": "Jelena Dorčić",
+      "formatting": [],
+      "path": "blocks[156]"
+    },
+    {
+      "id": 198,
+      "type": "Para",
+      "text": "Dr. sc., asistentica, Sveučilište u Rijeci, Fakultet za menadžment u turizmu i ugostiteljstvu, Primorska 42, p.p. 97, 51 410 Opatija, Hrvatska; e-mail: jdorcic@fthm.hr",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[157]"
+    },
+    {
+      "id": 199,
+      "type": "Para",
+      "text": "Tea Baldigara",
+      "formatting": [],
+      "path": "blocks[158]"
+    },
+    {
+      "id": 200,
+      "type": "Para",
+      "text": "Dr. sc., redovita profesorica, Sveučilište u Rijeci, Fakultet za menadžment u turizmu i ugostiteljstvu, Primorska 42, p.p. 97, 51 410 Opatija, Hrvatska; e-mail: teab@fthm.hr",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[159]"
+    },
+    {
+      "id": 201,
+      "type": "Para",
+      "text": "SAŽETAK",
+      "formatting": [
+        "Strong"
+      ],
+      "path": "blocks[160]"
+    },
+    {
+      "id": 202,
+      "type": "Para",
+      "text": "Iako su društveni mediji postali svakodnevica u modernom društvu, brend komuniciranje i uključenost potrošača postali su ključni elementi marketinške strategije i uspjeha u sektoru turizma i ugostiteljstva. Revolucija društvenih medija, u marketingu, turizmu i ugostiteljstvu, pridonijela je razvoju sentimentalne analize sa stajališta strojnog učenja i obrade prirodnog jezika. Svrha ovog rada je: pružiti opći deskriptivni pregled komentara objavljenih od strane pratitelja Facebook stranice; identificirati specifične tekstualne karatkeristike objava hotelskih brendova na Facebook društvenoj mreži i primijeniti sentimentalnu analizu nad Facebook komentarima hotelskih brendova s ​​četiri i pet zvjezdica u Hrvatskoj kako bi se identificirali i usporedili osjećaji, mišljenja i stavovi kupaca prema osoblju, uslugama i proizvodima koje hotelski brendovi promoviraju objavljivanjem poruka na Facebook stranicama. Da bi se analizirali sentimenti komentara pratitelja hotelskih brendova na Facebook društvenoj mreži, autori su prikupili ukupno 4.248 komentara i 2.373 objave na engleskom, njemačkom i talijanskom jeziku. Rezultati su pokazali da su komentari na stranicama hotelskih brendova imali pretežno pozitivan sentiment. Unatoč pozitivno orijentiranim osjećajima u komentarima, pratitelji Facebook stranica su uglavnom pasivni korisnici i ne sudjeluju aktivno u komentiraju objava. Rezultati mogu koristiti marketinškim stručnjacima u turizmu i ugostiteljstvu za planiranje budućih strategija komunikacije putem društvenih media.",
+      "formatting": [
+        "Emph"
+      ],
+      "path": "blocks[161]"
+    },
+    {
+      "id": 203,
+      "type": "Para",
+      "text": "Ključne riječi: brand komuniciranje, marketing društvenih medija, sentimentalna analiza, Facebook komentari, hotelijerstvo",
+      "formatting": [
+        "Emph",
+        "Strong"
+      ],
+      "path": "blocks[162]"
+    }
+  ]
+}
