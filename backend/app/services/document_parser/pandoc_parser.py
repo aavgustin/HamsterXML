@@ -1,321 +1,364 @@
 
 """
-Semantic classification of blocks extracted from Pandoc JSON.
-
-Ovaj modul prepoznaje moguće uloge blokova na temelju teksta,
-formatiranja, položaja i konteksta dokumenta.
-Izvorni Pandoc sadržaj ostaje sačuvan.
+Pandoc JSON document parser.
+Izdvaja blokove, tekst, formatiranje i izvorni sadrzaj.
 """
 
 import argparse
 import json
-import re
+import subprocess
 from pathlib import Path
 
 
-def normalize_text(value):
-    """Normalizira tekst za usporedbu."""
-    return re.sub(r"\s+", " ", value or "").strip()
+PARSER_VERSION = "0.3.0"
+
+BLOCK_TYPES = {
+    "Plain",
+    "Para",
+    "LineBlock",
+    "CodeBlock",
+    "RawBlock",
+    "BlockQuote",
+    "OrderedList",
+    "BulletList",
+    "DefinitionList",
+    "Header",
+    "HorizontalRule",
+    "Table",
+    "Div",
+    "Figure",
+}
+
+FORMATTING_TYPES = {
+    "Strong",
+    "Emph",
+    "Underline",
+    "Strikeout",
+    "SmallCaps",
+    "Superscript",
+    "Subscript",
+}
 
 
-def is_top_level(record):
-    """Provjerava nalazi li se blok na glavnoj razini dokumenta."""
-    return bool(record.get("is_top_level"))
+def extract_inline_text(value):
+    """Izvlaci citljiv tekst iz Pandoc inline elemenata."""
+
+    if isinstance(value, str):
+        return value
+
+    if isinstance(value, list):
+        return "".join(extract_inline_text(item) for item in value)
+
+    if not isinstance(value, dict):
+        return ""
+
+    node_type = value.get("t")
+    content = value.get("c")
+
+    if node_type in {"Space", "SoftBreak", "LineBreak"}:
+        return " "
+
+    if node_type in {"Str", "RawInline"}:
+        return content if node_type == "Str" and isinstance(content, str) else ""
+
+    if node_type in {"Code", "Math"}:
+        if isinstance(content, list) and len(content) > 1:
+            return str(content[1])
+        return ""
+
+    if node_type in {"Link", "Image"}:
+        if isinstance(content, list) and len(content) > 1:
+            return extract_inline_text(content[1])
+        return ""
+
+    if node_type == "Note":
+        return extract_inline_text(content)
+
+    return extract_inline_text(content)
 
 
-def classify_top_level_blocks(records):
-    """Klasificira blokove na glavnoj razini dokumenta."""
-    top_records = [
-        record
-        for record in records
-        if is_top_level(record)
-    ]
+def extract_block_text(block):
+    """Izvlaci tekst iz pojedinog Pandoc bloka."""
 
-    text_records = [
-        record
-        for record in top_records
-        if normalize_text(record.get("text"))
-    ]
+    if not isinstance(block, dict):
+        return ""
 
-    keyword_pattern = re.compile(
-        r"^(key\s*words?|keywords|ključne\s*riječi)"
-        r"\s*[:.]?\s*",
-        re.IGNORECASE,
-    )
+    block_type = block.get("t")
+    content = block.get("c")
 
-    date_pattern = re.compile(
-        r"^(received|accepted|published|submitted)\s*:",
-        re.IGNORECASE,
-    )
+    if block_type == "CodeBlock":
+        if isinstance(content, list) and len(content) > 1:
+            return str(content[1]).strip()
+        return ""
 
-    heading_pattern = re.compile(
-        r"^\s*\d+(?:\.\d+)*\.?\s+\S"
-    )
-
-    # Pronalazi prvi mogući naslov nakon početnih metapodatkovnih tablica.
-    title_candidate = None
-
-    for record in text_records:
-        if record["pandoc_type"] == "Table":
-            continue
-
-        if record["pandoc_type"] not in {
-            "Para",
-            "Plain",
-            "Header",
-        }:
-            continue
-
-        text = normalize_text(record.get("text"))
-
-        if len(text) >= 12 and not heading_pattern.match(text):
-            title_candidate = record
-            break
-
-    if title_candidate:
-        title_candidate["classification"] = (
-            "section_heading_candidate"
+    if block_type == "LineBlock":
+        return "\n".join(
+            extract_inline_text(line).strip()
+            for line in content or []
         )
-        title_candidate["confidence"] = "medium"
-        title_candidate["candidate_role"] = "article_title"
 
-    abstract_mode = False
-    references_mode = False
+    if block_type in {"BulletList", "OrderedList"}:
+        items = content
 
-    for record in top_records:
-        text = normalize_text(record.get("text"))
+        if block_type == "OrderedList" and isinstance(content, list):
+            items = content[-1] if content else []
 
-        if not text:
-            continue
-
-        # Naslov članka već je prepoznat i ne smije se ponovno klasificirati.
-        if record is title_candidate:
-            continue
-
-        normalized = text.rstrip(":").casefold()
-
-        # Prepoznaje naslove sažetaka.
-        if normalized in {"abstract", "sažetak"}:
-            record["classification"] = "abstract_heading"
-            record["confidence"] = "high"
-            abstract_mode = True
-            references_mode = False
-            continue
-
-        # Prepoznaje početak popisa literature.
-        if normalized in {
-            "references",
-            "bibliography",
-            "literatura",
-            "reference",
-        }:
-            record["classification"] = "references_heading"
-            record["confidence"] = "high"
-            abstract_mode = False
-            references_mode = True
-            continue
-
-        # Prepoznaje ključne riječi.
-        if keyword_pattern.match(text):
-            record["classification"] = "keywords"
-            record["confidence"] = "high"
-            abstract_mode = False
-            continue
-
-        # Prepoznaje uredničke datume.
-        if date_pattern.match(text):
-            record["classification"] = "editorial_date"
-            record["confidence"] = "medium"
-            continue
-
-        # Prepoznaje reference nakon naslova literature.
-        if references_mode:
-            record["classification"] = "reference_candidate"
-            record["confidence"] = "medium"
-            continue
-
-        # Prepoznaje tekst sažetka.
-        if abstract_mode:
-            record["classification"] = "abstract_text"
-            record["confidence"] = "medium"
-            continue
-
-        if record["pandoc_type"] == "Table":
-            record["classification"] = "table"
-            record["confidence"] = "high"
-            continue
-
-        if record["pandoc_type"] in {
-            "BulletList",
-            "OrderedList",
-        }:
-            record["classification"] = "list"
-            record["confidence"] = "high"
-            continue
-
-        if record["pandoc_type"] == "Header":
-            record["classification"] = (
-                "section_heading_candidate"
+        return "\n".join(
+            "\n".join(
+                extract_block_text(item)
+                for item in list_item
             )
-            record["confidence"] = "high"
-            record["candidate_role"] = "section_heading"
-            continue
-
-        if record["pandoc_type"] == "Figure":
-            record["classification"] = "figure"
-            record["confidence"] = "high"
-            continue
-
-        # Prepoznaje naslove oblikovane kao podebljani odlomci.
-        if (
-            record["pandoc_type"] == "Para"
-            and "Strong" in record.get("formatting", [])
-        ):
-            if heading_pattern.match(text) or (
-                text.upper() == text
-                and len(text) < 120
-                and len(text.split()) <= 12
-            ):
-                record["classification"] = (
-                    "section_heading_candidate"
-                )
-                record["confidence"] = "medium"
-                record["candidate_role"] = "section_heading"
-
-    # Autori i afilijacije prepoznaju se u području neposredno iza naslova.
-    if title_candidate:
-        title_index = top_records.index(title_candidate)
-
-        for record in top_records[
-            title_index + 1:title_index + 13
-        ]:
-            if record["classification"] != "unclassified":
-                continue
-
-            text = normalize_text(record.get("text"))
-
-            if not text:
-                continue
-
-            if re.search(
-                r"\b(university|faculty|institute|department|college|"
-                r"sveučilište|fakultet|institut|odjel)\b",
-                text,
-                re.IGNORECASE,
-            ):
-                record["classification"] = "affiliation_candidate"
-                record["confidence"] = "medium"
-
-            elif (
-                len(text.split()) <= 7
-                and not re.search(r"[.!?;]", text)
-                and record["pandoc_type"] in {"Para", "Plain"}
-            ):
-                record["classification"] = "author_candidate"
-                record["confidence"] = "low"
-
-
-def classify_document(parsed):
-    """Dodjeljuje klasifikacije i ažurira statistiku."""
-    records = parsed.get("blocks", [])
-
-    # Klasifikacija se provodi samo nad blokovima glavne razine.
-    classify_top_level_blocks(records)
-
-    counts = {}
-
-    for record in records:
-        classification = record.get(
-            "classification",
-            "unclassified"
+            for list_item in items or []
+            if isinstance(list_item, list)
         )
 
-        counts[classification] = (
-            counts.get(classification, 0) + 1
+    if block_type == "BlockQuote":
+        return "\n".join(
+            extract_block_text(item)
+            for item in content or []
         )
 
-    result = {
-        **parsed,
-        "classifier_version": "0.1.0",
-        "summary": {
-            **parsed.get("summary", {}),
-            "classifications": counts,
-        },
-        "blocks": records,
+    if block_type == "Header":
+        if isinstance(content, list) and len(content) > 2:
+            return extract_inline_text(content[2]).strip()
+        return ""
+
+    return extract_inline_text(content).strip()
+
+
+def extract_formatting(value):
+    """Pronalazi oznake formatiranja u Pandoc cvoru."""
+
+    formats = set()
+
+    def visit(node):
+        if isinstance(node, dict):
+            node_type = node.get("t")
+
+            if node_type in FORMATTING_TYPES:
+                formats.add(node_type)
+
+            visit(node.get("c"))
+
+        elif isinstance(node, list):
+            for item in node:
+                visit(item)
+
+    visit(value)
+
+    return sorted(formats)
+
+
+def create_block_record(path, block, is_top_level):
+    """Stvara zapis o izdvojenom bloku."""
+
+    return {
+        "path": path,
+        "source_index": (
+            int(path.split("[")[-1].split("]")[0])
+            if is_top_level
+            else None
+        ),
+        "is_top_level": is_top_level,
+        "pandoc_type": block.get("t"),
+        "text": extract_block_text(block),
+        "formatting": extract_formatting(block),
+        "classification": "unclassified",
+        "confidence": "low",
+        "source": block,
     }
 
-    return result
+
+def walk_nested_blocks(value, path):
+    """Rekurzivno pronalazi ugnijezdene Pandoc blokove."""
+
+    if isinstance(value, dict):
+        node_type = value.get("t")
+
+        if node_type in BLOCK_TYPES:
+            yield path, value
+
+            yield from walk_nested_blocks(
+                value.get("c"),
+                path + ".c",
+            )
+            return
+
+        for key, child in value.items():
+            if key == "t":
+                continue
+
+            yield from walk_nested_blocks(
+                child,
+                f"{path}.{key}",
+            )
+
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from walk_nested_blocks(
+                child,
+                f"{path}[{index}]",
+            )
+
+
+def extract_blocks(document):
+    """Izdvaja glavne i ugnijezdene blokove dokumenta."""
+
+    source_blocks = document.get("blocks", [])
+
+    if not isinstance(source_blocks, list):
+        raise ValueError("Pandoc document blocks must be a list.")
+
+    records = []
+
+    for index, block in enumerate(source_blocks):
+        if not isinstance(block, dict):
+            continue
+
+        path = f"blocks[{index}]"
+
+        records.append(
+            create_block_record(path, block, True)
+        )
+
+        yield_nested = walk_nested_blocks(
+            block.get("c"),
+            path + ".c",
+        )
+
+        for nested_path, nested_block in yield_nested:
+            records.append(
+                create_block_record(
+                    nested_path,
+                    nested_block,
+                    False,
+                )
+            )
+
+    return records
+
+
+def parse_document(input_path, output_path=None):
+    """Pretvara DOCX u strukturirani Pandoc JSON."""
+
+    input_path = Path(input_path)
+
+    if not input_path.exists():
+        raise FileNotFoundError(
+            f"Input document not found: {input_path}"
+        )
+
+    if input_path.suffix.lower() != ".docx":
+        raise ValueError("Only DOCX documents are supported.")
+
+    command = [
+        "pandoc",
+        str(input_path),
+        "--from=docx",
+        "--to=json",
+    ]
+
+    try:
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+    except FileNotFoundError as error:
+        raise RuntimeError(
+            "Pandoc executable was not found."
+        ) from error
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(
+            f"Pandoc conversion failed: {error.stderr}"
+        ) from error
+
+    try:
+        document = json.loads(result.stdout)
+    except json.JSONDecodeError as error:
+        raise ValueError(
+            "Pandoc returned invalid JSON."
+        ) from error
+
+    if not isinstance(document, dict):
+        raise ValueError("Invalid Pandoc document structure.")
+
+    blocks = extract_blocks(document)
+
+    top_level_count = sum(
+        block["is_top_level"]
+        for block in blocks
+    )
+
+    parsed = {
+        "parser_version": PARSER_VERSION,
+        "source_file": input_path.name,
+        "pandoc_api_version": document.get(
+            "pandoc-api-version"
+        ),
+        "summary": {
+            "top_level_blocks": top_level_count,
+            "all_discovered_blocks": len(blocks),
+            "nested_blocks": len(blocks) - top_level_count,
+        },
+        "blocks": blocks,
+    }
+
+    if output_path:
+        destination = Path(output_path)
+    else:
+        destination = input_path.with_name(
+            input_path.stem + "_parsed.json"
+        )
+
+    destination.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    with destination.open("w", encoding="utf-8") as file:
+        json.dump(
+            parsed,
+            file,
+            ensure_ascii=False,
+            indent=2,
+        )
+
+    print("Document parsing completed successfully.")
+    print(f"Top-level blocks: {top_level_count}")
+    print(f"Nested blocks: {len(blocks) - top_level_count}")
+    print(f"Total blocks: {len(blocks)}")
+    print(f"Output saved to: {destination}")
+
+    return parsed
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Classify blocks extracted from Pandoc JSON."
+        description="Parse a DOCX document using Pandoc."
     )
 
     parser.add_argument(
         "input",
-        help="Path to the *_parsed.json file."
+        help="Path to the DOCX document.",
     )
 
     parser.add_argument(
         "-o",
         "--output",
-        help="Path to the classified JSON file."
+        help="Output path for parsed JSON.",
     )
 
     args = parser.parse_args()
 
-    input_path = Path(args.input)
-
-    output_path = (
-        Path(args.output)
-        if args.output
-        else input_path.with_name(
-            input_path.stem.replace("_parsed", "")
-            + "_classified.json"
-        )
-    )
-
     try:
-        with input_path.open("r", encoding="utf-8") as file:
-            parsed = json.load(file)
-
-        if (
-            not isinstance(parsed, dict)
-            or not isinstance(parsed.get("blocks"), list)
-        ):
-            raise ValueError(
-                "Input is not a valid parsed document."
-            )
-
-        result = classify_document(parsed)
-
-        output_path.parent.mkdir(
-            parents=True,
-            exist_ok=True
-        )
-
-        with output_path.open("w", encoding="utf-8") as file:
-            json.dump(
-                result,
-                file,
-                ensure_ascii=False,
-                indent=2
-            )
-
-    except (OSError, json.JSONDecodeError, ValueError) as error:
+        parse_document(args.input, args.output)
+    except (OSError, ValueError, RuntimeError) as error:
         raise SystemExit(
-            f"Classification failed: {error}"
+            f"Document parsing failed: {error}"
         ) from error
-
-    print("Classification completed successfully.")
-    print(f"Output saved to: {output_path}")
-    print("Classification summary:")
-
-    for name, count in sorted(
-        result["summary"]["classifications"].items()
-    ):
-        print(f"  {name}: {count}")
 
 
 if __name__ == "__main__":

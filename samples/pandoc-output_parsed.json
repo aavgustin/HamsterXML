@@ -1,5 +1,6 @@
 {
   "parser_version": "0.3.0",
+  "source_file": "tmpih0l3e_h.docx",
   "pandoc_api_version": [
     1,
     23,
@@ -9,10 +10,7 @@
   "summary": {
     "top_level_blocks": 163,
     "all_discovered_blocks": 204,
-    "nested_blocks": 41,
-    "classifications": {
-      "unclassified": 204
-    }
+    "nested_blocks": 41
   },
   "blocks": [
     {
