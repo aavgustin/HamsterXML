@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 
-MODEL_VERSION = "0.4.0"
+MODEL_VERSION = "0.6.0"
 
 
 def normalize_text(value):
@@ -37,7 +37,12 @@ def language_from_label(text):
     if value in {"abstract", "key words:", "keywords:"}:
         return "en"
 
-    if value in {"sažetak", "ključne riječi:", "kljucne rijeci:"}:
+    if value in {
+        "sažetak",
+        "sažetak:",
+        "ključne riječi:",
+        "kljucne rijeci:",
+    }:
         return "hr"
 
     return None
@@ -88,6 +93,51 @@ def make_metadata_item(block, language=None):
         item["language"] = language
 
     return item
+
+
+def split_keywords(text):
+    """Dijeli niz kljucnih rijeci na pojedinacne elemente."""
+    value = normalize_text(text)
+
+    value = re.sub(
+        r"^(keywords?|key\s+words?|ključne riječi|kljucne rijeci)\s*:\s*",
+        "",
+        value,
+        flags=re.IGNORECASE,
+    )
+
+    if not value:
+        return []
+
+    parts = re.split(r"[;,\n]+", value)
+
+    return [
+        part.strip(" \t\r\n.;")
+        for part in parts
+        if part.strip(" \t\r\n.;")
+    ]
+
+
+def build_keyword_set(block, language):
+    """Stvara skup kljucnih rijeci uz izvorni tekst."""
+    original_text = block.get("text", "")
+
+    return {
+        "text": original_text,
+        "source_text": original_text,
+        "items": [
+            {
+                "text": keyword,
+                "language": language,
+                "source": block.get("source"),
+                "review_required": True,
+            }
+            for keyword in split_keywords(original_text)
+        ],
+        "language": language,
+        "source": block.get("source"),
+        "review_required": True,
+    }
 
 
 def extract_metadata(blocks):
@@ -195,14 +245,189 @@ def looks_like_person_name(text):
     return True
 
 
-def find_translation_start(blocks, references_start):
-    """Nalazi tablicu prijevoda iza literature."""
+def parse_affiliation(block, language=None):
+    """Izdvaja institucije, adresu i kontakt iz afilijacije."""
+    raw_text = block.get("text", "")
+    text = normalize_text(raw_text)
+
+    email_match = re.search(
+        r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}",
+        text,
+        re.IGNORECASE,
+    )
+    email = email_match.group(0) if email_match else None
+
+    without_email = text
+
+    if email:
+        without_email = without_email.replace(email, " ")
+
+    without_email = re.sub(
+        r"\b(e-mail|email)\s*:\s*",
+        "",
+        without_email,
+        flags=re.IGNORECASE,
+    )
+
+    components = [
+        part.strip(" ,;.")
+        for part in re.split(r"[,;\n]+", without_email)
+        if part.strip(" ,;.")
+    ]
+
+    institution_markers = (
+        "university",
+        "faculty",
+        "sveučilište",
+        "fakultet",
+        "institut",
+        "institute",
+        "college",
+    )
+
+    department_markers = (
+        "department",
+        "odjel",
+        "katedra",
+        "odsjek",
+    )
+
+    country_markers = ("croatia", "hrvatska")
+
+    institutions = []
+    departments = []
+    country = None
+    city = None
+    postal_code = None
+
+    academic_title = next(
+        (
+            component
+            for component in components
+            if re.sub(r"[^a-z]", "", component.casefold())
+            in {"phd", "ma", "msc", "dsc"}
+        ),
+        None,
+    )
+
+    position_markers = (
+        "postdoctoral",
+        "teaching assistant",
+        "professor",
+        "assistant professor",
+        "associate professor",
+        "researcher",
+    )
+
+    position = next(
+        (
+            component
+            for component in components
+            if any(
+                marker in component.casefold()
+                for marker in position_markers
+            )
+        ),
+        None,
+    )
+
+    for component in components:
+        lowered = component.casefold()
+
+        if any(marker in lowered for marker in institution_markers):
+            institutions.append(component)
+
+        if any(marker in lowered for marker in department_markers):
+            departments.append(component)
+
+        if country is None and any(
+            marker in lowered for marker in country_markers
+        ):
+            country = component
+
+        postal_match = re.search(r"\b(\d{5})\s+(.+)$", component)
+
+        if postal_match:
+            postal_code = postal_match.group(1)
+            city = postal_match.group(2).strip()
+
+    address_parts = [
+        component
+        for component in components
+        if component not in institutions
+        and component not in departments
+        and component not in {country, academic_title, position}
+        and not re.search(r"\b\d{5}\s+", component)
+    ]
+
+    address = ", ".join(address_parts) or None
+
+    item = {
+        "text": raw_text,
+        "raw_text": raw_text,
+        "email": email,
+        "academic_title": academic_title,
+        "position": position,
+        "institution": institutions[0] if institutions else None,
+        "institutions": institutions,
+        "department": departments[0] if departments else None,
+        "departments": departments,
+        "address": address,
+        "postal_code": postal_code,
+        "city": city,
+        "country": country,
+        "components": components,
+        "source": block.get("source"),
+        "review_required": True,
+    }
+
+    if language:
+        item["language"] = language
+
+    return item
+
+
+def is_metadata_table(block, reference_text=None):
+    """Prepoznaje bibliografske tablice i njihove duplikate."""
+    if block.get("pandoc_type") != "Table":
+        return False
+
+    text = normalize_text(block.get("text", "")).casefold()
+
+    if not text:
+        return False
+
+    reference = normalize_text(reference_text or "").casefold()
+
+    if reference and text == reference:
+        return True
+
+    markers = (
+        bool(re.search(r"https?://doi\.org/", text)),
+        "received:" in text,
+        "accepted:" in text,
+        "creative commons" in text,
+        "original scientific paper" in text,
+    )
+
+    return sum(markers) >= 3
+
+
+def find_translation_start(blocks, references_start, metadata_text=None):
+    """Nalazi stvarnu tablicu prijevoda iza literature."""
     if references_start is None:
         return None
 
     for index in range(references_start + 1, len(blocks)):
-        if blocks[index].get("pandoc_type") == "Table":
-            return index
+        block = blocks[index]
+
+        if block.get("pandoc_type") != "Table":
+            continue
+
+        if is_metadata_table(block, metadata_text):
+            continue
+
+        return index
 
     return None
 
@@ -223,11 +448,12 @@ def walk_nodes(value, path="source"):
             yield from walk_nodes(child, f"{path}[{index}]")
 
 
-def collect_assets(blocks):
-    """Prikuplja Image cvorove iz izvornih Pandoc blokova."""
+def collect_assets(blocks, metadata_table_indices=None):
+    """Prikuplja slike i oznacava mogucu ulogu."""
     assets = []
+    metadata_table_indices = metadata_table_indices or set()
 
-    for block in blocks:
+    for block_index, block in enumerate(blocks):
         source = block.get("source")
 
         for node_path, node in walk_nodes(source):
@@ -260,6 +486,8 @@ def collect_assets(blocks):
                     elif part.get("t") == "Space":
                         alt_parts.append(" ")
 
+            is_metadata_asset = block_index in metadata_table_indices
+
             assets.append({
                 "alt": "".join(alt_parts),
                 "target": target[0] if target else None,
@@ -267,6 +495,12 @@ def collect_assets(blocks):
                 "attributes": attributes,
                 "source_path": block.get("path"),
                 "node_path": node_path,
+                "role_candidate": (
+                    "metadata_asset"
+                    if is_metadata_asset
+                    else "article_image"
+                ),
+                "is_metadata_asset": is_metadata_asset,
                 "review_required": True,
             })
 
@@ -349,7 +583,7 @@ def build_translation(blocks, start_index):
             "keywords",
         }:
             translation["keywords"].append(
-                make_metadata_item(block, "hr")
+                build_keyword_set(block, "hr")
             )
 
         else:
@@ -375,12 +609,12 @@ def build_translation(blocks, start_index):
             if is_affiliation:
                 if pending_author:
                     pending_author["affiliations"].append(
-                        make_metadata_item(block, "hr")
+                        parse_affiliation(block, "hr")
                     )
                 else:
                     translation["metadata_candidates"].append({
                         "kind": "unmatched_affiliation_candidate",
-                        **make_metadata_item(block, "hr"),
+                        **parse_affiliation(block, "hr"),
                     })
 
             elif is_author:
@@ -533,6 +767,32 @@ def create_body_item(block, caption_type=None):
     }
 
 
+def build_table_inventory(blocks, metadata_table_indices):
+    """Izraduje inventar tablica bez izmisljanja sadrzaja."""
+    inventory = []
+
+    for index, block in enumerate(blocks):
+        if block.get("pandoc_type") != "Table":
+            continue
+
+        is_metadata = index in metadata_table_indices
+
+        inventory.append({
+            "source_index": block.get("source_index", index),
+            "text": block.get("text", ""),
+            "source": block.get("source"),
+            "role_candidate": (
+                "metadata_table"
+                if is_metadata
+                else "article_table"
+            ),
+            "is_metadata_table": is_metadata,
+            "review_required": True,
+        })
+
+    return inventory
+
+
 def build_article(parsed):
     """Gradi model clanka s hijerarhijom poglavlja."""
     blocks = [
@@ -540,6 +800,18 @@ def build_article(parsed):
         for block in parsed.get("blocks", [])
         if is_top_level(block)
     ]
+
+    meaningful_categories = {
+        block.get("classification")
+        for block in blocks
+        if block.get("classification")
+        not in {None, "", "unclassified", "other"}
+    }
+
+    if blocks and not meaningful_categories:
+        raise ValueError(
+            "Input JSON is not classified. Run classification.py first."
+        )
 
     article = {
         "model_version": MODEL_VERSION,
@@ -562,6 +834,7 @@ def build_article(parsed):
         },
         "figures": [],
         "tables": [],
+        "table_inventory": [],
         "image_assets": [],
         "unassigned": [],
     }
@@ -576,9 +849,19 @@ def build_article(parsed):
     )
 
     metadata_table_indices = set()
+    first_table_text = None
 
     if first_table_index is not None:
+        first_table = blocks[first_table_index]
+        first_table_text = normalize_text(first_table.get("text", ""))
         metadata_table_indices.add(first_table_index)
+
+    for index, block in enumerate(blocks):
+        if index == first_table_index:
+            continue
+
+        if is_metadata_table(block, first_table_text):
+            metadata_table_indices.add(index)
 
     first_author_index = next(
         (
@@ -623,7 +906,7 @@ def build_article(parsed):
         ):
             if pending_author:
                 pending_author["affiliations"].append(
-                    make_metadata_item(block, "en")
+                    parse_affiliation(block, "en")
                 )
 
     if pending_author:
@@ -641,6 +924,7 @@ def build_article(parsed):
     translation_start = find_translation_start(
         blocks,
         references_start,
+        first_table_text,
     )
 
     translation_content_start = (
@@ -701,14 +985,13 @@ def build_article(parsed):
             )
 
             article["front"]["keywords"].append(
-                make_metadata_item(block, language)
+                build_keyword_set(block, language)
             )
 
     # gradi tijelo clanka i hijerarhiju poglavlja
     in_references = False
     section_stack = []
     current_content = None
-    acknowledgements_section = None
 
     for index, block in enumerate(blocks):
         category = block.get("classification")
@@ -793,11 +1076,9 @@ def build_article(parsed):
             )
 
             current_content = section["content"]
-            acknowledgements_section = None
             continue
 
         caption_type = classify_caption(text)
-
         item = create_body_item(block, caption_type)
 
         if caption_type == "figure_caption":
@@ -832,7 +1113,32 @@ def build_article(parsed):
             "review_required": True,
         })
 
-    article["image_assets"] = collect_assets(blocks)
+    discovered_assets = collect_assets(
+        blocks,
+        metadata_table_indices,
+    )
+
+    unique_assets = []
+    seen_assets = set()
+
+    for asset in discovered_assets:
+        asset_key = (
+            normalize_text(asset.get("target", "")),
+            normalize_text(asset.get("alt", "")).casefold(),
+        )
+
+        if asset_key in seen_assets and asset.get("is_metadata_asset"):
+            continue
+
+        seen_assets.add(asset_key)
+        unique_assets.append(asset)
+
+    article["image_assets"] = unique_assets
+
+    article["table_inventory"] = build_table_inventory(
+        blocks,
+        metadata_table_indices,
+    )
 
     article["visual_assets_note"] = (
         "Image nodes are collected from the Pandoc source. "
@@ -852,6 +1158,10 @@ def build_article(parsed):
         "authors": len(article["front"]["authors"]),
         "abstracts": len(article["front"]["abstracts"]),
         "keyword_sets": len(article["front"]["keywords"]),
+        "individual_keywords": sum(
+            len(keyword_set["items"])
+            for keyword_set in article["front"]["keywords"]
+        ),
         "translations": len(article["front"]["translations"]),
         "translated_authors": sum(
             len(translation["authors"])
@@ -865,6 +1175,11 @@ def build_article(parsed):
             len(translation["keywords"])
             for translation in article["front"]["translations"]
         ),
+        "translated_individual_keywords": sum(
+            len(keyword_set["items"])
+            for translation in article["front"]["translations"]
+            for keyword_set in translation["keywords"]
+        ),
         "sections": len(article["body"]),
         "subsections": sum(
             count_subsections(section)
@@ -876,7 +1191,24 @@ def build_article(parsed):
         ),
         "figure_captions": len(article["figures"]),
         "image_assets": len(article["image_assets"]),
+        "metadata_images": sum(
+            asset["is_metadata_asset"]
+            for asset in article["image_assets"]
+        ),
+        "article_image_candidates": sum(
+            asset["role_candidate"] == "article_image"
+            for asset in article["image_assets"]
+        ),
         "tables": len(article["tables"]),
+        "discovered_tables": len(article["table_inventory"]),
+        "metadata_tables": sum(
+            table["is_metadata_table"]
+            for table in article["table_inventory"]
+        ),
+        "article_table_candidates": sum(
+            table["role_candidate"] == "article_table"
+            for table in article["table_inventory"]
+        ),
         "unassigned_body_items": len(article["unassigned"]),
         "metadata_fields_found": len(article["metadata"]["fields"]),
     }
@@ -896,12 +1228,12 @@ def count_subsections(section):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Build a hierarchical article model from Pandoc JSON."
+        description="Build a hierarchical article model from classified JSON."
     )
 
     parser.add_argument(
         "input",
-        help="Path to the *_parsed.json file",
+        help="Path to the *_classified.json file",
     )
 
     parser.add_argument(
@@ -918,7 +1250,7 @@ def main():
         Path(args.output)
         if args.output
         else input_path.with_name(
-            f"{input_path.stem.replace('_parsed', '')}_article.json"
+            f"{input_path.stem.replace('_classified', '')}_article.json"
         )
     )
 

@@ -1,9 +1,10 @@
 
 """
 FastAPI application for HamsterXML.
-Prima DOCX dokumente i priprema urednicki pregled.
+Prima DOCX dokumente i priprema strukturirani model clanka.
 """
 
+import copy
 import json
 import tempfile
 
@@ -16,6 +17,7 @@ from pydantic import BaseModel
 
 from app.services.document_parser.pandoc_parser import parse_document
 from app.services.document_parser.classification import classify_blocks
+from app.services.document_parser.article_builder import build_article
 from app.services.document_parser.editorial_review import (
     create_review_data,
     save_review,
@@ -43,6 +45,7 @@ SAMPLES_DIR = PROJECT_ROOT / "samples"
 PARSED_PATH = SAMPLES_DIR / "pandoc-output_parsed.json"
 CLASSIFIED_PATH = SAMPLES_DIR / "pandoc-output_classified.json"
 REVIEW_PATH = SAMPLES_DIR / "pandoc-output_review.json"
+ARTICLE_PATH = SAMPLES_DIR / "pandoc-output_article.json"
 
 MAX_FILE_SIZE = 20 * 1024 * 1024
 
@@ -56,6 +59,56 @@ class BlockUpdate(BaseModel):
 
 class ReviewUpdate(BaseModel):
     blocks: list[BlockUpdate]
+
+
+def rebuild_article_model():
+    # ucitava klasificirani dokument i urednicke izmjene
+    if not CLASSIFIED_PATH.exists():
+        raise FileNotFoundError("Classified document not found.")
+
+    if not REVIEW_PATH.exists():
+        raise FileNotFoundError("Editorial review document not found.")
+
+    with CLASSIFIED_PATH.open("r", encoding="utf-8") as file:
+        classified = json.load(file)
+
+    review_data = load_review(REVIEW_PATH)
+
+    review_by_id = {
+        block["id"]: block
+        for block in review_data.get("blocks", [])
+    }
+
+    article_input = copy.deepcopy(classified)
+    active_blocks = []
+
+    for block in article_input.get("blocks", []):
+        review_block = review_by_id.get(block.get("id"))
+
+        if review_block:
+            if review_block["is_deleted"]:
+                continue
+
+            block["text"] = review_block["edited_text"]
+            block["classification"] = review_block["category"]
+
+        active_blocks.append(block)
+
+    article_input["blocks"] = active_blocks
+
+    article = build_article(article_input)
+
+    ARTICLE_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    with ARTICLE_PATH.open("w", encoding="utf-8") as file:
+        json.dump(
+            article,
+            file,
+            ensure_ascii=False,
+            indent=2,
+        )
+
+    return article
 
 
 def process_document_file(input_path: Path):
@@ -79,9 +132,12 @@ def process_document_file(input_path: Path):
     review_data = create_review_data(classified)
     save_review(review_data, REVIEW_PATH)
 
+    article = rebuild_article_model()
+
     return {
         "filename": input_path.name,
         "summary": review_data["summary"],
+        "article_statistics": article["statistics"],
         "blocks": [
             {
                 "id": block["id"],
@@ -178,13 +234,22 @@ def update_review(payload: ReviewUpdate):
 
         save_review(review_data, REVIEW_PATH)
 
+        article = rebuild_article_model()
+
         return {
             "status": "saved",
             "summary": review_data["summary"],
+            "article_statistics": article["statistics"],
         }
 
     except ValueError as error:
         raise HTTPException(
             status_code=400,
+            detail=str(error),
+        ) from error
+
+    except (OSError, RuntimeError) as error:
+        raise HTTPException(
+            status_code=500,
             detail=str(error),
         ) from error
