@@ -795,8 +795,9 @@ def add_sections(parent, sections, counter=None, figure_captions=None):
         )
 
 
+
 def add_body(article, model):
-    """gradi glavni tekst bez ponovljenih opisa slika."""
+    """Gradi glavni tekst i umece figure."""
     body = etree.SubElement(
         article,
         "body",
@@ -810,20 +811,26 @@ def add_body(article, model):
         figure_captions=figure_captions,
     )
 
-    for figure in model.get("figures", []):
-        caption = get_text(figure)
+    figure_counter = [len(body.findall(".//fig"))]
+
+    for figure_data in model.get("figures", []):
+        caption = get_text(figure_data)
 
         if not caption or caption in figure_captions:
             continue
 
-        add_paragraph(
+        figure_counter[0] += 1
+
+        add_figure(
             body,
-            caption,
+            figure_data,
+            figure_counter[0],
         )
 
         figure_captions.add(caption)
 
     return body
+
 
 
 def add_acknowledgements(back, acknowledgements):
@@ -1040,6 +1047,95 @@ def save_xml(tree, output_path: Path):
             '"https://jats.nlm.nih.gov/publishing/1.1/JATS-journalpublishing1.dtd">'
         ),
     )
+
+
+def add_figure(parent, item, figure_number):
+    """Dodaje figuru, opis i povezane graficke datoteke."""
+    caption = get_text(item)
+
+    if not caption:
+        return False
+
+    graphics = item.get("graphics", [])
+
+    if not graphics:
+        add_paragraph(parent, caption)
+        return False
+
+    figure = etree.SubElement(
+        parent,
+        "fig",
+        id=f"fig{figure_number}",
+    )
+
+    caption_element = etree.SubElement(
+        figure,
+        "caption",
+    )
+
+    add_text_element(
+        caption_element,
+        "p",
+        caption,
+    )
+
+    for graphic in graphics:
+        href = clean_text(
+            graphic.get("href")
+        )
+
+        if not href:
+            continue
+
+        etree.SubElement(
+            figure,
+            "graphic",
+            attrib={
+                f"{{{XLINK_NS}}}href": href,
+            },
+        )
+
+    return True
+
+
+def add_section_content(section, content, figure_captions):
+    """Dodaje sadrzaj sekcije i figure."""
+    figure_counter = [0]
+
+    for item in content:
+        item_type = clean_text(
+            item.get("type")
+        ).lower()
+
+        text = get_text(item)
+
+        if item_type in {
+            "list",
+            "bullet_list",
+            "ordered_list",
+        }:
+            add_list(
+                section,
+                item.get("items", []),
+            )
+
+        elif item_type == "figure_caption":
+            figure_counter[0] += 1
+
+            add_figure(
+                section,
+                item,
+                figure_counter[0],
+            )
+
+            if text:
+                figure_captions.add(text)
+
+        elif text:
+            add_paragraph(
+                section,
+                text,
+            )
 
 
 def main():

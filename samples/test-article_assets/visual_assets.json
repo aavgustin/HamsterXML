@@ -1,0 +1,2028 @@
+{
+  "extractor_version": "0.2.0",
+  "source_file": "test-article.docx",
+  "charts": [
+    {
+      "id": "chart_1",
+      "kind": "word_chart",
+      "source_part": "word/charts/chart1.xml",
+      "relationship_id": "rId9",
+      "document_order": 72,
+      "caption_order": 70,
+      "caption": "Graph 1. Distribution of Facebook comments by parts of the day",
+      "caption_key": "graph 1. distribution of facebook comments by parts of the day",
+      "chart_title": "Time of day Facebook comments count",
+      "chart_xml": "charts\\chart_1.xml",
+      "embedded_files": [],
+      "data": {
+        "series": [
+          {
+            "series_index": 1,
+            "title": {
+              "formula": "'cro 4'!$AU$37",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "four-star hotel brands"
+                }
+              ]
+            },
+            "categories": {
+              "formula": "'cro 4'!$AV$36:$BA$36",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "Morning (6 a.m. - 9 a.m.)"
+                },
+                {
+                  "index": 1,
+                  "value": "Midday (9 a.m. - 12 p.m.)"
+                },
+                {
+                  "index": 2,
+                  "value": "Noon (12 p.m. - 2 p.m.)"
+                },
+                {
+                  "index": 3,
+                  "value": "Afternoon (2 p.m. - 6 p.m.)"
+                },
+                {
+                  "index": 4,
+                  "value": "Evening (6 p.m. - 9 p.m.)"
+                },
+                {
+                  "index": 5,
+                  "value": "Night (9 p.m. - 6 a.m.)"
+                }
+              ]
+            },
+            "values": {
+              "formula": "'cro 4'!$AV$37:$BA$37",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "181"
+                },
+                {
+                  "index": 1,
+                  "value": "191"
+                },
+                {
+                  "index": 2,
+                  "value": "186"
+                },
+                {
+                  "index": 3,
+                  "value": "323"
+                },
+                {
+                  "index": 4,
+                  "value": "135"
+                },
+                {
+                  "index": 5,
+                  "value": "0"
+                }
+              ]
+            },
+            "review_required": true
+          },
+          {
+            "series_index": 2,
+            "title": {
+              "formula": "'cro 4'!$AU$38",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "five-star hotel brands"
+                }
+              ]
+            },
+            "categories": {
+              "formula": "'cro 4'!$AV$36:$BA$36",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "Morning (6 a.m. - 9 a.m.)"
+                },
+                {
+                  "index": 1,
+                  "value": "Midday (9 a.m. - 12 p.m.)"
+                },
+                {
+                  "index": 2,
+                  "value": "Noon (12 p.m. - 2 p.m.)"
+                },
+                {
+                  "index": 3,
+                  "value": "Afternoon (2 p.m. - 6 p.m.)"
+                },
+                {
+                  "index": 4,
+                  "value": "Evening (6 p.m. - 9 p.m.)"
+                },
+                {
+                  "index": 5,
+                  "value": "Night (9 p.m. - 6 a.m.)"
+                }
+              ]
+            },
+            "values": {
+              "formula": "'cro 4'!$AV$38:$BA$38",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "248"
+                },
+                {
+                  "index": 1,
+                  "value": "231"
+                },
+                {
+                  "index": 2,
+                  "value": "312"
+                },
+                {
+                  "index": 3,
+                  "value": "675"
+                },
+                {
+                  "index": 4,
+                  "value": "847"
+                },
+                {
+                  "index": 5,
+                  "value": "0"
+                }
+              ]
+            },
+            "review_required": true
+          }
+        ],
+        "review_required": true
+      },
+      "review_required": true,
+      "rendered": true,
+      "rendered_file": "rendered\\chart_1.png"
+    },
+    {
+      "id": "chart_2",
+      "kind": "word_chart",
+      "source_part": "word/charts/chart2.xml",
+      "relationship_id": "rId10",
+      "document_order": 76,
+      "caption_order": 75,
+      "caption": "Graph 2 Distribution of Facebook comments by months in 2019",
+      "caption_key": "graph 2 distribution of facebook comments by months in 2019",
+      "chart_title": "Months in year 2019 Facebook comments count",
+      "chart_xml": "charts\\chart_2.xml",
+      "embedded_files": [],
+      "data": {
+        "series": [
+          {
+            "series_index": 1,
+            "title": {
+              "formula": "'cro 4'!$AH$24",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "four-star hotel brands"
+                }
+              ]
+            },
+            "categories": {
+              "formula": "'cro 4'!$AI$23:$AT$23",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "January"
+                },
+                {
+                  "index": 1,
+                  "value": "February"
+                },
+                {
+                  "index": 2,
+                  "value": "March"
+                },
+                {
+                  "index": 3,
+                  "value": "April"
+                },
+                {
+                  "index": 4,
+                  "value": "May"
+                },
+                {
+                  "index": 5,
+                  "value": "June"
+                },
+                {
+                  "index": 6,
+                  "value": "July"
+                },
+                {
+                  "index": 7,
+                  "value": "August"
+                },
+                {
+                  "index": 8,
+                  "value": "September"
+                },
+                {
+                  "index": 9,
+                  "value": "October"
+                },
+                {
+                  "index": 10,
+                  "value": "November"
+                },
+                {
+                  "index": 11,
+                  "value": "December"
+                }
+              ]
+            },
+            "values": {
+              "formula": "'cro 4'!$AI$24:$AT$24",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "157"
+                },
+                {
+                  "index": 1,
+                  "value": "57"
+                },
+                {
+                  "index": 2,
+                  "value": "185"
+                },
+                {
+                  "index": 3,
+                  "value": "84"
+                },
+                {
+                  "index": 4,
+                  "value": "93"
+                },
+                {
+                  "index": 5,
+                  "value": "84"
+                },
+                {
+                  "index": 6,
+                  "value": "133"
+                },
+                {
+                  "index": 7,
+                  "value": "325"
+                },
+                {
+                  "index": 8,
+                  "value": "371"
+                },
+                {
+                  "index": 9,
+                  "value": "332"
+                },
+                {
+                  "index": 10,
+                  "value": "249"
+                },
+                {
+                  "index": 11,
+                  "value": "435"
+                }
+              ]
+            },
+            "review_required": true
+          },
+          {
+            "series_index": 2,
+            "title": {
+              "formula": "'cro 4'!$AH$25",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "five-star hotel brands"
+                }
+              ]
+            },
+            "categories": {
+              "formula": "'cro 4'!$AI$23:$AT$23",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "January"
+                },
+                {
+                  "index": 1,
+                  "value": "February"
+                },
+                {
+                  "index": 2,
+                  "value": "March"
+                },
+                {
+                  "index": 3,
+                  "value": "April"
+                },
+                {
+                  "index": 4,
+                  "value": "May"
+                },
+                {
+                  "index": 5,
+                  "value": "June"
+                },
+                {
+                  "index": 6,
+                  "value": "July"
+                },
+                {
+                  "index": 7,
+                  "value": "August"
+                },
+                {
+                  "index": 8,
+                  "value": "September"
+                },
+                {
+                  "index": 9,
+                  "value": "October"
+                },
+                {
+                  "index": 10,
+                  "value": "November"
+                },
+                {
+                  "index": 11,
+                  "value": "December"
+                }
+              ]
+            },
+            "values": {
+              "formula": "'cro 4'!$AI$25:$AT$25",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "305"
+                },
+                {
+                  "index": 1,
+                  "value": "104"
+                },
+                {
+                  "index": 2,
+                  "value": "351"
+                },
+                {
+                  "index": 3,
+                  "value": "140"
+                },
+                {
+                  "index": 4,
+                  "value": "172"
+                },
+                {
+                  "index": 5,
+                  "value": "143"
+                },
+                {
+                  "index": 6,
+                  "value": "220"
+                },
+                {
+                  "index": 7,
+                  "value": "611"
+                },
+                {
+                  "index": 8,
+                  "value": "715"
+                },
+                {
+                  "index": 9,
+                  "value": "651"
+                },
+                {
+                  "index": 10,
+                  "value": "466"
+                },
+                {
+                  "index": 11,
+                  "value": "806"
+                }
+              ]
+            },
+            "review_required": true
+          }
+        ],
+        "review_required": true
+      },
+      "review_required": true,
+      "rendered": true,
+      "rendered_file": "rendered\\chart_2.png"
+    },
+    {
+      "id": "chart_3",
+      "kind": "word_chart",
+      "source_part": "word/charts/chart3.xml",
+      "relationship_id": "rId11",
+      "document_order": 86,
+      "caption_order": 84,
+      "caption": "Graph 3: Automatic classification of sentiment polarity of four- and five-star hotel brands",
+      "caption_key": "graph 3: automatic classification of sentiment polarity of four- and five-star hotel brands",
+      "chart_title": "Sentiment polarity (AFINN lexicon) Number of negative and positive words in comments",
+      "chart_xml": "charts\\chart_3.xml",
+      "embedded_files": [],
+      "data": {
+        "series": [
+          {
+            "series_index": 1,
+            "title": {
+              "formula": "Sheet1!$A$4",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "four-star hotel brands"
+                }
+              ]
+            },
+            "categories": {
+              "formula": "Sheet1!$B$3:$K$3",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "-5"
+                },
+                {
+                  "index": 1,
+                  "value": "-4"
+                },
+                {
+                  "index": 2,
+                  "value": "-3"
+                },
+                {
+                  "index": 3,
+                  "value": "-2"
+                },
+                {
+                  "index": 4,
+                  "value": "-1"
+                },
+                {
+                  "index": 5,
+                  "value": "1"
+                },
+                {
+                  "index": 6,
+                  "value": "2"
+                },
+                {
+                  "index": 7,
+                  "value": "3"
+                },
+                {
+                  "index": 8,
+                  "value": "4"
+                },
+                {
+                  "index": 9,
+                  "value": "5"
+                }
+              ]
+            },
+            "values": {
+              "formula": "Sheet1!$B$4:$K$4",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "5"
+                },
+                {
+                  "index": 1,
+                  "value": "8"
+                },
+                {
+                  "index": 2,
+                  "value": "24"
+                },
+                {
+                  "index": 3,
+                  "value": "32"
+                },
+                {
+                  "index": 4,
+                  "value": "12"
+                },
+                {
+                  "index": 5,
+                  "value": "71"
+                },
+                {
+                  "index": 6,
+                  "value": "264"
+                },
+                {
+                  "index": 7,
+                  "value": "735"
+                },
+                {
+                  "index": 8,
+                  "value": "160"
+                },
+                {
+                  "index": 9,
+                  "value": "15"
+                }
+              ]
+            },
+            "review_required": true
+          },
+          {
+            "series_index": 2,
+            "title": {
+              "formula": "Sheet1!$A$5",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "five-star hotel brands"
+                }
+              ]
+            },
+            "categories": {
+              "formula": "Sheet1!$B$3:$K$3",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "-5"
+                },
+                {
+                  "index": 1,
+                  "value": "-4"
+                },
+                {
+                  "index": 2,
+                  "value": "-3"
+                },
+                {
+                  "index": 3,
+                  "value": "-2"
+                },
+                {
+                  "index": 4,
+                  "value": "-1"
+                },
+                {
+                  "index": 5,
+                  "value": "1"
+                },
+                {
+                  "index": 6,
+                  "value": "2"
+                },
+                {
+                  "index": 7,
+                  "value": "3"
+                },
+                {
+                  "index": 8,
+                  "value": "4"
+                },
+                {
+                  "index": 9,
+                  "value": "5"
+                }
+              ]
+            },
+            "values": {
+              "formula": "Sheet1!$B$5:$K$5",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "0"
+                },
+                {
+                  "index": 1,
+                  "value": "0"
+                },
+                {
+                  "index": 2,
+                  "value": "36"
+                },
+                {
+                  "index": 3,
+                  "value": "34"
+                },
+                {
+                  "index": 4,
+                  "value": "8"
+                },
+                {
+                  "index": 5,
+                  "value": "44"
+                },
+                {
+                  "index": 6,
+                  "value": "212"
+                },
+                {
+                  "index": 7,
+                  "value": "702"
+                },
+                {
+                  "index": 8,
+                  "value": "208"
+                },
+                {
+                  "index": 9,
+                  "value": "10"
+                }
+              ]
+            },
+            "review_required": true
+          }
+        ],
+        "review_required": true
+      },
+      "review_required": true,
+      "rendered": true,
+      "rendered_file": "rendered\\chart_3.png"
+    },
+    {
+      "id": "chart_4",
+      "kind": "word_chart",
+      "source_part": "word/charts/chart4.xml",
+      "relationship_id": "rId12",
+      "document_order": 94,
+      "caption_order": 92,
+      "caption": "Graph 4: Words contribution to positive and negative sentiment using Bing lexicon",
+      "caption_key": "graph 4: words contribution to positive and negative sentiment using bing lexicon",
+      "chart_title": "Contribution to positive sentiment",
+      "chart_xml": "charts\\chart_4.xml",
+      "embedded_files": [],
+      "data": {
+        "series": [
+          {
+            "series_index": 1,
+            "title": {
+              "formula": null,
+              "values": []
+            },
+            "categories": {
+              "formula": "Sheet5!$A$1:$A$50",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "beautiful"
+                },
+                {
+                  "index": 1,
+                  "value": "great"
+                },
+                {
+                  "index": 2,
+                  "value": "nice"
+                },
+                {
+                  "index": 3,
+                  "value": "love"
+                },
+                {
+                  "index": 4,
+                  "value": "best"
+                },
+                {
+                  "index": 5,
+                  "value": "happy"
+                },
+                {
+                  "index": 6,
+                  "value": "loved"
+                },
+                {
+                  "index": 7,
+                  "value": "lovely"
+                },
+                {
+                  "index": 8,
+                  "value": "well"
+                },
+                {
+                  "index": 9,
+                  "value": "glad"
+                },
+                {
+                  "index": 10,
+                  "value": "top"
+                },
+                {
+                  "index": 11,
+                  "value": "awesome"
+                },
+                {
+                  "index": 12,
+                  "value": "good"
+                },
+                {
+                  "index": 13,
+                  "value": "amazing"
+                },
+                {
+                  "index": 14,
+                  "value": "perfect"
+                },
+                {
+                  "index": 15,
+                  "value": "enjoyed"
+                },
+                {
+                  "index": 16,
+                  "value": "right"
+                },
+                {
+                  "index": 17,
+                  "value": "wonderful"
+                },
+                {
+                  "index": 18,
+                  "value": "fabulous"
+                },
+                {
+                  "index": 19,
+                  "value": "kindly"
+                },
+                {
+                  "index": 20,
+                  "value": "stunning"
+                },
+                {
+                  "index": 21,
+                  "value": "super"
+                },
+                {
+                  "index": 22,
+                  "value": "available"
+                },
+                {
+                  "index": 23,
+                  "value": "fantastic"
+                },
+                {
+                  "index": 24,
+                  "value": "free"
+                },
+                {
+                  "index": 25,
+                  "value": "merry"
+                },
+                {
+                  "index": 26,
+                  "value": "congratulations"
+                },
+                {
+                  "index": 27,
+                  "value": "enjoy"
+                },
+                {
+                  "index": 28,
+                  "value": "gorgeous"
+                },
+                {
+                  "index": 29,
+                  "value": "recommended"
+                },
+                {
+                  "index": 30,
+                  "value": "wow"
+                },
+                {
+                  "index": 31,
+                  "value": "adore"
+                },
+                {
+                  "index": 32,
+                  "value": "award"
+                },
+                {
+                  "index": 33,
+                  "value": "better"
+                },
+                {
+                  "index": 34,
+                  "value": "comfortable"
+                },
+                {
+                  "index": 35,
+                  "value": "thankful"
+                },
+                {
+                  "index": 36,
+                  "value": "easy"
+                },
+                {
+                  "index": 37,
+                  "value": "excellent"
+                },
+                {
+                  "index": 38,
+                  "value": "fine"
+                },
+                {
+                  "index": 39,
+                  "value": "friendly"
+                },
+                {
+                  "index": 40,
+                  "value": "fun"
+                },
+                {
+                  "index": 41,
+                  "value": "paradise"
+                },
+                {
+                  "index": 42,
+                  "value": "pleasure"
+                },
+                {
+                  "index": 43,
+                  "value": "ready"
+                },
+                {
+                  "index": 44,
+                  "value": "recommend"
+                },
+                {
+                  "index": 45,
+                  "value": "romantic"
+                },
+                {
+                  "index": 46,
+                  "value": "superb"
+                },
+                {
+                  "index": 47,
+                  "value": "welcome"
+                },
+                {
+                  "index": 48,
+                  "value": "adorable"
+                },
+                {
+                  "index": 49,
+                  "value": "bravo"
+                }
+              ]
+            },
+            "values": {
+              "formula": "Sheet5!$B$1:$B$50",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "70175"
+                },
+                {
+                  "index": 1,
+                  "value": "70175"
+                },
+                {
+                  "index": 2,
+                  "value": "60150"
+                },
+                {
+                  "index": 3,
+                  "value": "52130"
+                },
+                {
+                  "index": 4,
+                  "value": "38095"
+                },
+                {
+                  "index": 5,
+                  "value": "32080"
+                },
+                {
+                  "index": 6,
+                  "value": "28070"
+                },
+                {
+                  "index": 7,
+                  "value": "28070"
+                },
+                {
+                  "index": 8,
+                  "value": "20050"
+                },
+                {
+                  "index": 9,
+                  "value": "18045"
+                },
+                {
+                  "index": 10,
+                  "value": "18045"
+                },
+                {
+                  "index": 11,
+                  "value": "16040"
+                },
+                {
+                  "index": 12,
+                  "value": "16040"
+                },
+                {
+                  "index": 13,
+                  "value": "14035"
+                },
+                {
+                  "index": 14,
+                  "value": "14035"
+                },
+                {
+                  "index": 15,
+                  "value": "12030"
+                },
+                {
+                  "index": 16,
+                  "value": "12030"
+                },
+                {
+                  "index": 17,
+                  "value": "12030"
+                },
+                {
+                  "index": 18,
+                  "value": "10025"
+                },
+                {
+                  "index": 19,
+                  "value": "10025"
+                },
+                {
+                  "index": 20,
+                  "value": "10025"
+                },
+                {
+                  "index": 21,
+                  "value": "10025"
+                },
+                {
+                  "index": 22,
+                  "value": "8020"
+                },
+                {
+                  "index": 23,
+                  "value": "8020"
+                },
+                {
+                  "index": 24,
+                  "value": "8020"
+                },
+                {
+                  "index": 25,
+                  "value": "8020"
+                },
+                {
+                  "index": 26,
+                  "value": "6015"
+                },
+                {
+                  "index": 27,
+                  "value": "6015"
+                },
+                {
+                  "index": 28,
+                  "value": "6015"
+                },
+                {
+                  "index": 29,
+                  "value": "6015"
+                },
+                {
+                  "index": 30,
+                  "value": "6015"
+                },
+                {
+                  "index": 31,
+                  "value": "4010"
+                },
+                {
+                  "index": 32,
+                  "value": "4010"
+                },
+                {
+                  "index": 33,
+                  "value": "4010"
+                },
+                {
+                  "index": 34,
+                  "value": "4010"
+                },
+                {
+                  "index": 35,
+                  "value": "4010"
+                },
+                {
+                  "index": 36,
+                  "value": "4010"
+                },
+                {
+                  "index": 37,
+                  "value": "4010"
+                },
+                {
+                  "index": 38,
+                  "value": "4010"
+                },
+                {
+                  "index": 39,
+                  "value": "4010"
+                },
+                {
+                  "index": 40,
+                  "value": "4010"
+                },
+                {
+                  "index": 41,
+                  "value": "4010"
+                },
+                {
+                  "index": 42,
+                  "value": "4010"
+                },
+                {
+                  "index": 43,
+                  "value": "4010"
+                },
+                {
+                  "index": 44,
+                  "value": "4010"
+                },
+                {
+                  "index": 45,
+                  "value": "4010"
+                },
+                {
+                  "index": 46,
+                  "value": "4010"
+                },
+                {
+                  "index": 47,
+                  "value": "4010"
+                },
+                {
+                  "index": 48,
+                  "value": "2005"
+                },
+                {
+                  "index": 49,
+                  "value": "2005"
+                }
+              ]
+            },
+            "review_required": true
+          }
+        ],
+        "review_required": true
+      },
+      "review_required": true,
+      "rendered": true,
+      "rendered_file": "rendered\\chart_4.png"
+    },
+    {
+      "id": "chart_5",
+      "kind": "word_chart",
+      "source_part": "word/charts/chart5.xml",
+      "relationship_id": "rId13",
+      "document_order": 94,
+      "caption_order": 92,
+      "caption": "Graph 4: Words contribution to positive and negative sentiment using Bing lexicon",
+      "caption_key": "graph 4: words contribution to positive and negative sentiment using bing lexicon",
+      "chart_title": "Contributi o n to negative sentiment",
+      "chart_xml": "charts\\chart_5.xml",
+      "embedded_files": [],
+      "data": {
+        "series": [
+          {
+            "series_index": 1,
+            "title": {
+              "formula": null,
+              "values": []
+            },
+            "categories": {
+              "formula": "'4 stars CRO final'!$A$87:$A$107",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "limited"
+                },
+                {
+                  "index": 1,
+                  "value": "cold"
+                },
+                {
+                  "index": 2,
+                  "value": "hell"
+                },
+                {
+                  "index": 3,
+                  "value": "bad"
+                },
+                {
+                  "index": 4,
+                  "value": "bitch"
+                },
+                {
+                  "index": 5,
+                  "value": "bug"
+                },
+                {
+                  "index": 6,
+                  "value": "depressing"
+                },
+                {
+                  "index": 7,
+                  "value": "dire"
+                },
+                {
+                  "index": 8,
+                  "value": "disturbing"
+                },
+                {
+                  "index": 9,
+                  "value": "hard"
+                },
+                {
+                  "index": 10,
+                  "value": "ignorant"
+                },
+                {
+                  "index": 11,
+                  "value": "issue"
+                },
+                {
+                  "index": 12,
+                  "value": "jealous"
+                },
+                {
+                  "index": 13,
+                  "value": "lag"
+                },
+                {
+                  "index": 14,
+                  "value": "longing"
+                },
+                {
+                  "index": 15,
+                  "value": "problem"
+                },
+                {
+                  "index": 16,
+                  "value": "sad"
+                },
+                {
+                  "index": 17,
+                  "value": "strict"
+                },
+                {
+                  "index": 18,
+                  "value": "strike"
+                },
+                {
+                  "index": 19,
+                  "value": "unfortunately"
+                },
+                {
+                  "index": 20,
+                  "value": "worry"
+                }
+              ]
+            },
+            "values": {
+              "formula": "'4 stars CRO final'!$B$87:$B$107",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "14343"
+                },
+                {
+                  "index": 1,
+                  "value": "9562"
+                },
+                {
+                  "index": 2,
+                  "value": "9562"
+                },
+                {
+                  "index": 3,
+                  "value": "4781"
+                },
+                {
+                  "index": 4,
+                  "value": "4781"
+                },
+                {
+                  "index": 5,
+                  "value": "4781"
+                },
+                {
+                  "index": 6,
+                  "value": "4781"
+                },
+                {
+                  "index": 7,
+                  "value": "4781"
+                },
+                {
+                  "index": 8,
+                  "value": "4781"
+                },
+                {
+                  "index": 9,
+                  "value": "4781"
+                },
+                {
+                  "index": 10,
+                  "value": "4781"
+                },
+                {
+                  "index": 11,
+                  "value": "4781"
+                },
+                {
+                  "index": 12,
+                  "value": "4781"
+                },
+                {
+                  "index": 13,
+                  "value": "4781"
+                },
+                {
+                  "index": 14,
+                  "value": "4781"
+                },
+                {
+                  "index": 15,
+                  "value": "4781"
+                },
+                {
+                  "index": 16,
+                  "value": "4781"
+                },
+                {
+                  "index": 17,
+                  "value": "4781"
+                },
+                {
+                  "index": 18,
+                  "value": "4781"
+                },
+                {
+                  "index": 19,
+                  "value": "4781"
+                },
+                {
+                  "index": 20,
+                  "value": "4781"
+                }
+              ]
+            },
+            "review_required": true
+          }
+        ],
+        "review_required": true
+      },
+      "review_required": true,
+      "rendered": true,
+      "rendered_file": "rendered\\chart_5.png"
+    },
+    {
+      "id": "chart_6",
+      "kind": "word_chart",
+      "source_part": "word/charts/chart6.xml",
+      "relationship_id": "rId14",
+      "document_order": 101,
+      "caption_order": 98,
+      "caption": "Graph 5: Words contribution to positive and negative sentiment using Bing lexicon",
+      "caption_key": "graph 5: words contribution to positive and negative sentiment using bing lexicon",
+      "chart_title": "Contribution to positive sentiment",
+      "chart_xml": "charts\\chart_6.xml",
+      "embedded_files": [],
+      "data": {
+        "series": [
+          {
+            "series_index": 1,
+            "title": {
+              "formula": null,
+              "values": []
+            },
+            "categories": {
+              "formula": "'5 stars CRO fINAL'!$A$1:$A$50",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "beautiful"
+                },
+                {
+                  "index": 1,
+                  "value": "best"
+                },
+                {
+                  "index": 2,
+                  "value": "love"
+                },
+                {
+                  "index": 3,
+                  "value": "amazing"
+                },
+                {
+                  "index": 4,
+                  "value": "happy"
+                },
+                {
+                  "index": 5,
+                  "value": "great"
+                },
+                {
+                  "index": 6,
+                  "value": "loved"
+                },
+                {
+                  "index": 7,
+                  "value": "well"
+                },
+                {
+                  "index": 8,
+                  "value": "nice"
+                },
+                {
+                  "index": 9,
+                  "value": "perfect"
+                },
+                {
+                  "index": 10,
+                  "value": "wonderful"
+                },
+                {
+                  "index": 11,
+                  "value": "congratulations"
+                },
+                {
+                  "index": 12,
+                  "value": "top"
+                },
+                {
+                  "index": 13,
+                  "value": "lovely"
+                },
+                {
+                  "index": 14,
+                  "value": "enjoyed"
+                },
+                {
+                  "index": 15,
+                  "value": "awesome"
+                },
+                {
+                  "index": 16,
+                  "value": "fabulous"
+                },
+                {
+                  "index": 17,
+                  "value": "good"
+                },
+                {
+                  "index": 18,
+                  "value": "right"
+                },
+                {
+                  "index": 19,
+                  "value": "stunning"
+                },
+                {
+                  "index": 20,
+                  "value": "fantastic"
+                },
+                {
+                  "index": 21,
+                  "value": "welcome"
+                },
+                {
+                  "index": 22,
+                  "value": "work"
+                },
+                {
+                  "index": 23,
+                  "value": "beauty"
+                },
+                {
+                  "index": 24,
+                  "value": "better"
+                },
+                {
+                  "index": 25,
+                  "value": "delicious"
+                },
+                {
+                  "index": 26,
+                  "value": "favorite"
+                },
+                {
+                  "index": 27,
+                  "value": "positive"
+                },
+                {
+                  "index": 28,
+                  "value": "super"
+                },
+                {
+                  "index": 29,
+                  "value": "available"
+                },
+                {
+                  "index": 30,
+                  "value": "enjoy"
+                },
+                {
+                  "index": 31,
+                  "value": "excellent"
+                },
+                {
+                  "index": 32,
+                  "value": "friendly"
+                },
+                {
+                  "index": 33,
+                  "value": "impeccable"
+                },
+                {
+                  "index": 34,
+                  "value": "lucky"
+                },
+                {
+                  "index": 35,
+                  "value": "paradise"
+                },
+                {
+                  "index": 36,
+                  "value": "perfection"
+                },
+                {
+                  "index": 37,
+                  "value": "pleasure"
+                },
+                {
+                  "index": 38,
+                  "value": "recommend"
+                },
+                {
+                  "index": 39,
+                  "value": "smile"
+                },
+                {
+                  "index": 40,
+                  "value": "spectacular"
+                },
+                {
+                  "index": 41,
+                  "value": "superb"
+                },
+                {
+                  "index": 42,
+                  "value": "warm"
+                },
+                {
+                  "index": 43,
+                  "value": "adore"
+                },
+                {
+                  "index": 44,
+                  "value": "appreciate"
+                },
+                {
+                  "index": 45,
+                  "value": "attentive"
+                },
+                {
+                  "index": 46,
+                  "value": "beloved"
+                },
+                {
+                  "index": 47,
+                  "value": "bliss"
+                },
+                {
+                  "index": 48,
+                  "value": "calming"
+                },
+                {
+                  "index": 49,
+                  "value": "celebrate"
+                }
+              ]
+            },
+            "values": {
+              "formula": "'5 stars CRO fINAL'!$B$1:$B$50",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "98245"
+                },
+                {
+                  "index": 1,
+                  "value": "82205"
+                },
+                {
+                  "index": 2,
+                  "value": "62155"
+                },
+                {
+                  "index": 3,
+                  "value": "42105"
+                },
+                {
+                  "index": 4,
+                  "value": "42105"
+                },
+                {
+                  "index": 5,
+                  "value": "40100"
+                },
+                {
+                  "index": 6,
+                  "value": "36090"
+                },
+                {
+                  "index": 7,
+                  "value": "30075"
+                },
+                {
+                  "index": 8,
+                  "value": "20050"
+                },
+                {
+                  "index": 9,
+                  "value": "20050"
+                },
+                {
+                  "index": 10,
+                  "value": "20050"
+                },
+                {
+                  "index": 11,
+                  "value": "16040"
+                },
+                {
+                  "index": 12,
+                  "value": "16040"
+                },
+                {
+                  "index": 13,
+                  "value": "14035"
+                },
+                {
+                  "index": 14,
+                  "value": "12030"
+                },
+                {
+                  "index": 15,
+                  "value": "10025"
+                },
+                {
+                  "index": 16,
+                  "value": "10025"
+                },
+                {
+                  "index": 17,
+                  "value": "10025"
+                },
+                {
+                  "index": 18,
+                  "value": "10025"
+                },
+                {
+                  "index": 19,
+                  "value": "10025"
+                },
+                {
+                  "index": 20,
+                  "value": "8020"
+                },
+                {
+                  "index": 21,
+                  "value": "8020"
+                },
+                {
+                  "index": 22,
+                  "value": "8020"
+                },
+                {
+                  "index": 23,
+                  "value": "6015"
+                },
+                {
+                  "index": 24,
+                  "value": "6015"
+                },
+                {
+                  "index": 25,
+                  "value": "6015"
+                },
+                {
+                  "index": 26,
+                  "value": "6015"
+                },
+                {
+                  "index": 27,
+                  "value": "6015"
+                },
+                {
+                  "index": 28,
+                  "value": "6015"
+                },
+                {
+                  "index": 29,
+                  "value": "4010"
+                },
+                {
+                  "index": 30,
+                  "value": "4010"
+                },
+                {
+                  "index": 31,
+                  "value": "4010"
+                },
+                {
+                  "index": 32,
+                  "value": "4010"
+                },
+                {
+                  "index": 33,
+                  "value": "4010"
+                },
+                {
+                  "index": 34,
+                  "value": "4010"
+                },
+                {
+                  "index": 35,
+                  "value": "4010"
+                },
+                {
+                  "index": 36,
+                  "value": "4010"
+                },
+                {
+                  "index": 37,
+                  "value": "4010"
+                },
+                {
+                  "index": 38,
+                  "value": "4010"
+                },
+                {
+                  "index": 39,
+                  "value": "4010"
+                },
+                {
+                  "index": 40,
+                  "value": "4010"
+                },
+                {
+                  "index": 41,
+                  "value": "4010"
+                },
+                {
+                  "index": 42,
+                  "value": "4010"
+                },
+                {
+                  "index": 43,
+                  "value": "2005"
+                },
+                {
+                  "index": 44,
+                  "value": "2005"
+                },
+                {
+                  "index": 45,
+                  "value": "2005"
+                },
+                {
+                  "index": 46,
+                  "value": "2005"
+                },
+                {
+                  "index": 47,
+                  "value": "2005"
+                },
+                {
+                  "index": 48,
+                  "value": "2005"
+                },
+                {
+                  "index": 49,
+                  "value": "2005"
+                }
+              ]
+            },
+            "review_required": true
+          }
+        ],
+        "review_required": true
+      },
+      "review_required": true,
+      "rendered": true,
+      "rendered_file": "rendered\\chart_6.png"
+    },
+    {
+      "id": "chart_7",
+      "kind": "word_chart",
+      "source_part": "word/charts/chart7.xml",
+      "relationship_id": "rId15",
+      "document_order": 112,
+      "caption_order": 98,
+      "caption": "Graph 5: Words contribution to positive and negative sentiment using Bing lexicon",
+      "caption_key": "graph 5: words contribution to positive and negative sentiment using bing lexicon",
+      "chart_title": "Contribution to negative sentiment",
+      "chart_xml": "charts\\chart_7.xml",
+      "embedded_files": [],
+      "data": {
+        "series": [
+          {
+            "series_index": 1,
+            "title": {
+              "formula": null,
+              "values": []
+            },
+            "categories": {
+              "formula": "'5 stars CRO fINAL'!$A$103:$A$119",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "hard"
+                },
+                {
+                  "index": 1,
+                  "value": "bad"
+                },
+                {
+                  "index": 2,
+                  "value": "blur"
+                },
+                {
+                  "index": 3,
+                  "value": "cheating"
+                },
+                {
+                  "index": 4,
+                  "value": "complaining"
+                },
+                {
+                  "index": 5,
+                  "value": "fragile"
+                },
+                {
+                  "index": 6,
+                  "value": "grate"
+                },
+                {
+                  "index": 7,
+                  "value": "incomparable"
+                },
+                {
+                  "index": 8,
+                  "value": "jealous"
+                },
+                {
+                  "index": 9,
+                  "value": "nervous"
+                },
+                {
+                  "index": 10,
+                  "value": "pity"
+                },
+                {
+                  "index": 11,
+                  "value": "sad"
+                },
+                {
+                  "index": 12,
+                  "value": "senile"
+                },
+                {
+                  "index": 13,
+                  "value": "shame"
+                },
+                {
+                  "index": 14,
+                  "value": "ugh"
+                },
+                {
+                  "index": 15,
+                  "value": "unbelievably"
+                },
+                {
+                  "index": 16,
+                  "value": "unfortunately"
+                }
+              ]
+            },
+            "values": {
+              "formula": "'5 stars CRO fINAL'!$B$103:$B$119",
+              "values": [
+                {
+                  "index": 0,
+                  "value": "9562"
+                },
+                {
+                  "index": 1,
+                  "value": "4781"
+                },
+                {
+                  "index": 2,
+                  "value": "4781"
+                },
+                {
+                  "index": 3,
+                  "value": "4781"
+                },
+                {
+                  "index": 4,
+                  "value": "4781"
+                },
+                {
+                  "index": 5,
+                  "value": "4781"
+                },
+                {
+                  "index": 6,
+                  "value": "4781"
+                },
+                {
+                  "index": 7,
+                  "value": "4781"
+                },
+                {
+                  "index": 8,
+                  "value": "4781"
+                },
+                {
+                  "index": 9,
+                  "value": "4781"
+                },
+                {
+                  "index": 10,
+                  "value": "4781"
+                },
+                {
+                  "index": 11,
+                  "value": "4781"
+                },
+                {
+                  "index": 12,
+                  "value": "4781"
+                },
+                {
+                  "index": 13,
+                  "value": "4781"
+                },
+                {
+                  "index": 14,
+                  "value": "4781"
+                },
+                {
+                  "index": 15,
+                  "value": "4781"
+                },
+                {
+                  "index": 16,
+                  "value": "4781"
+                }
+              ]
+            },
+            "review_required": true
+          }
+        ],
+        "review_required": true
+      },
+      "review_required": true,
+      "rendered": true,
+      "rendered_file": "rendered\\chart_7.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure_1",
+      "caption": "Graph 1. Distribution of Facebook comments by parts of the day",
+      "caption_order": 70,
+      "document_order": 72,
+      "charts": [
+        "chart_1"
+      ],
+      "review_required": true,
+      "graphics": [
+        {
+          "chart_id": "chart_1",
+          "file": "rendered\\chart_1.png"
+        }
+      ],
+      "rendered": true
+    },
+    {
+      "id": "figure_2",
+      "caption": "Graph 2 Distribution of Facebook comments by months in 2019",
+      "caption_order": 75,
+      "document_order": 76,
+      "charts": [
+        "chart_2"
+      ],
+      "review_required": true,
+      "graphics": [
+        {
+          "chart_id": "chart_2",
+          "file": "rendered\\chart_2.png"
+        }
+      ],
+      "rendered": true
+    },
+    {
+      "id": "figure_3",
+      "caption": "Graph 3: Automatic classification of sentiment polarity of four- and five-star hotel brands",
+      "caption_order": 84,
+      "document_order": 86,
+      "charts": [
+        "chart_3"
+      ],
+      "review_required": true,
+      "graphics": [
+        {
+          "chart_id": "chart_3",
+          "file": "rendered\\chart_3.png"
+        }
+      ],
+      "rendered": true
+    },
+    {
+      "id": "figure_4",
+      "caption": "Graph 4: Words contribution to positive and negative sentiment using Bing lexicon",
+      "caption_order": 92,
+      "document_order": 94,
+      "charts": [
+        "chart_4",
+        "chart_5"
+      ],
+      "review_required": true,
+      "graphics": [
+        {
+          "chart_id": "chart_4",
+          "file": "rendered\\chart_4.png"
+        },
+        {
+          "chart_id": "chart_5",
+          "file": "rendered\\chart_5.png"
+        }
+      ],
+      "rendered": true
+    },
+    {
+      "id": "figure_5",
+      "caption": "Graph 5: Words contribution to positive and negative sentiment using Bing lexicon",
+      "caption_order": 98,
+      "document_order": 101,
+      "charts": [
+        "chart_6",
+        "chart_7"
+      ],
+      "review_required": true,
+      "graphics": [
+        {
+          "chart_id": "chart_6",
+          "file": "rendered\\chart_6.png"
+        },
+        {
+          "chart_id": "chart_7",
+          "file": "rendered\\chart_7.png"
+        }
+      ],
+      "rendered": true
+    }
+  ],
+  "images": [
+    {
+      "kind": "image",
+      "source_part": "word/media/image1.png",
+      "file": "media\\image1.png",
+      "review_required": true
+    }
+  ],
+  "summary": {
+    "charts": 7,
+    "figures": 5,
+    "images": 1,
+    "rendered_charts": 7,
+    "rendered_figures": 5
+  },
+  "renderer_version": "0.1.0"
+}
