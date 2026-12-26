@@ -5,11 +5,12 @@ Povezivanje izdvojenih grafikona s modelom clanka.
 
 import argparse
 import json
+import os
 import re
 from pathlib import Path
 
 
-LINKER_VERSION = "0.1.0"
+LINKER_VERSION = "0.1.1"
 
 
 def normalize_caption(value):
@@ -26,7 +27,10 @@ def load_json(path):
 
 def save_json(path, data):
     """Sprema povezani model clanka."""
-    with Path(path).open("w", encoding="utf-8") as file:
+    output_path = Path(path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_path.open("w", encoding="utf-8") as file:
         json.dump(
             data,
             file,
@@ -66,7 +70,7 @@ def build_figure_map(manifest, manifest_path, model_path):
                 continue
 
             href = Path(
-                __import__("os").path.relpath(
+                os.path.relpath(
                     image_path,
                     model_dir.resolve(),
                 )
@@ -79,21 +83,47 @@ def build_figure_map(manifest, manifest_path, model_path):
                 "review_required": True,
             })
 
-        if caption:
-            figure_map[caption] = {
-                "id": figure.get("id"),
-                "graphics": graphics,
-                "rendered": bool(graphics),
-                "review_required": True,
-            }
+        figure_map[caption] = {
+            "id": figure.get("id"),
+            "graphics": graphics,
+            "rendered": bool(graphics),
+            "review_required": True,
+        }
 
     return figure_map
 
 
-def link_body_items(items, figure_map, linked_ids):
-    """Povezuje graficke datoteke s opisima u tekstu."""
-    linked_count = 0
+def apply_figure_link(
+    item,
+    linked,
+    linked_ids,
+    linked_graphics,
+):
+    """Primjenjuje poveznice i biljezi povezane resurse."""
+    item["figure_id"] = linked["id"]
+    item["graphics"] = linked["graphics"]
+    item["rendered"] = linked["rendered"]
+    item["review_required"] = True
 
+    if linked["id"]:
+        linked_ids.add(linked["id"])
+
+    for graphic in linked["graphics"]:
+        graphic_key = (
+            linked["id"],
+            graphic.get("chart_id"),
+            graphic.get("href"),
+        )
+        linked_graphics.add(graphic_key)
+
+
+def link_body_items(
+    items,
+    figure_map,
+    linked_ids,
+    linked_graphics,
+):
+    """Povezuje graficke datoteke s opisima u tekstu."""
     for item in items:
         if not isinstance(item, dict):
             continue
@@ -106,29 +136,28 @@ def link_body_items(items, figure_map, linked_ids):
             linked = figure_map.get(caption_key)
 
             if linked:
-                item["figure_id"] = linked["id"]
-                item["graphics"] = linked["graphics"]
-                item["rendered"] = linked["rendered"]
-                item["review_required"] = True
-
-                linked_ids.add(linked["id"])
-                linked_count += len(linked["graphics"])
+                apply_figure_link(
+                    item,
+                    linked,
+                    linked_ids,
+                    linked_graphics,
+                )
 
         if isinstance(item.get("content"), list):
-            linked_count += link_body_items(
+            link_body_items(
                 item["content"],
                 figure_map,
                 linked_ids,
+                linked_graphics,
             )
 
         if isinstance(item.get("subsections"), list):
-            linked_count += link_body_items(
+            link_body_items(
                 item["subsections"],
                 figure_map,
                 linked_ids,
+                linked_graphics,
             )
-
-    return linked_count
 
 
 def link_visual_assets(model, manifest, manifest_path, model_path):
@@ -140,11 +169,13 @@ def link_visual_assets(model, manifest, manifest_path, model_path):
     )
 
     linked_ids = set()
+    linked_graphics = set()
 
-    linked_graphics = link_body_items(
+    link_body_items(
         model.get("body", []),
         figure_map,
         linked_ids,
+        linked_graphics,
     )
 
     for figure in model.get("figures", []):
@@ -155,10 +186,18 @@ def link_visual_assets(model, manifest, manifest_path, model_path):
         linked = figure_map.get(caption_key)
 
         if linked:
-            figure["figure_id"] = linked["id"]
-            figure["graphics"] = linked["graphics"]
-            figure["rendered"] = linked["rendered"]
-            figure["review_required"] = True
+            apply_figure_link(
+                figure,
+                linked,
+                linked_ids,
+                linked_graphics,
+            )
+
+    manifest_figure_ids = {
+        figure.get("id")
+        for figure in manifest.get("figures", [])
+        if figure.get("id")
+    }
 
     model["visual_assets"] = {
         "linker_version": LINKER_VERSION,
@@ -167,7 +206,7 @@ def link_visual_assets(model, manifest, manifest_path, model_path):
             manifest.get("figures", [])
         ),
         "figures_linked": len(linked_ids),
-        "graphics_linked": linked_graphics,
+        "graphics_linked": len(linked_graphics),
         "unlinked_figures": [
             figure.get("id")
             for figure in manifest.get("figures", [])

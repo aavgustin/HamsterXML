@@ -18,7 +18,7 @@ from pydantic import BaseModel
 from app.services.document_parser.pandoc_parser import parse_document
 from app.services.document_parser.classification import classify_blocks
 from app.services.document_parser.article_builder import build_article
-from app.services.document_parser.editorial_review import (
+from app.services.document_parser.edit_review import (
     create_review_data,
     save_review,
     load_review,

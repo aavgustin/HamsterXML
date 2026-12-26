@@ -1,4 +1,3 @@
-
 """generira jats xml iz strukturiranog modela clanka."""
 
 import argparse
@@ -10,7 +9,7 @@ from typing import Any
 from lxml import etree
 
 
-GENERATOR_VERSION = "0.4.0"
+GENERATOR_VERSION = "0.4.1"
 SUPPORTED_MODEL_VERSION = "0.6.0"
 
 XML_NS = "http://www.w3.org/XML/1998/namespace"
@@ -124,6 +123,7 @@ def validate_journal_metadata(journal: dict[str, Any]):
         )
 
 
+
 def add_journal_meta(front, journal: dict[str, Any]):
     """dodaje metapodatke casopisa."""
     validate_journal_metadata(journal)
@@ -143,11 +143,13 @@ def add_journal_meta(front, journal: dict[str, Any]):
     )
 
     journal_title = clean_text(journal.get("journal_title"))
+
     if journal_title:
         title_group = etree.SubElement(
             journal_meta,
             "journal-title-group",
         )
+
         add_text_element(
             title_group,
             "journal-title",
@@ -177,6 +179,7 @@ def add_journal_meta(front, journal: dict[str, Any]):
             "publisher-name",
             publisher,
         )
+
 
 
 def split_author_name(value: Any) -> tuple[str, str]:
@@ -400,6 +403,7 @@ def add_keywords(article_meta, keyword_groups):
             )
 
 
+
 def add_translated_title(title_group, translation):
     """dodaje naslov na drugom jeziku."""
     title = get_text(
@@ -428,6 +432,7 @@ def add_translated_title(title_group, translation):
         "trans-title",
         title,
     )
+
 
 
 def add_abstract(article_meta, abstract, language=None):
@@ -607,9 +612,6 @@ def add_front(article, model, journal, publication_year):
         article_meta.remove(history)
         history = None
 
-    if history is not None:
-        pass
-
     add_permissions(
         article_meta,
         clean_text(metadata.get("license")),
@@ -713,124 +715,6 @@ def add_list(parent, items):
             list_item,
             text,
         )
-
-
-def add_section_content(section, content, figure_captions):
-    """dodaje sadrzaj sekcije i prati opise slika."""
-    for item in content:
-        item_type = clean_text(
-            item.get("type")
-        ).lower()
-
-        text = get_text(item)
-
-        if item_type in {
-            "list",
-            "bullet_list",
-            "ordered_list",
-        }:
-            list_items = item.get("items", [])
-
-            if list_items:
-                add_list(
-                    section,
-                    list_items,
-                )
-            elif text:
-                add_paragraph(
-                    section,
-                    text,
-                )
-
-        elif text:
-            add_paragraph(
-                section,
-                text,
-            )
-
-            if item_type == "figure_caption":
-                figure_captions.add(text)
-
-
-def add_sections(parent, sections, counter=None, figure_captions=None):
-    """rekurzivno dodaje sekcije i podsekcije."""
-    if counter is None:
-        counter = [0]
-
-    if figure_captions is None:
-        figure_captions = set()
-
-    for section_data in sections:
-        counter[0] += 1
-        section_id = f"sec{counter[0]}"
-
-        section = etree.SubElement(
-            parent,
-            "sec",
-            id=section_id,
-        )
-
-        title = get_text(
-            section_data.get("title")
-        )
-
-        if title:
-            add_text_element(
-                section,
-                "title",
-                title,
-            )
-
-        add_section_content(
-            section,
-            section_data.get("content", []),
-            figure_captions,
-        )
-
-        add_sections(
-            section,
-            section_data.get("subsections", []),
-            counter,
-            figure_captions,
-        )
-
-
-
-def add_body(article, model):
-    """Gradi glavni tekst i umece figure."""
-    body = etree.SubElement(
-        article,
-        "body",
-    )
-
-    figure_captions = set()
-
-    add_sections(
-        body,
-        model.get("body", []),
-        figure_captions=figure_captions,
-    )
-
-    figure_counter = [len(body.findall(".//fig"))]
-
-    for figure_data in model.get("figures", []):
-        caption = get_text(figure_data)
-
-        if not caption or caption in figure_captions:
-            continue
-
-        figure_counter[0] += 1
-
-        add_figure(
-            body,
-            figure_data,
-            figure_counter[0],
-        )
-
-        figure_captions.add(caption)
-
-    return body
-
 
 
 def add_acknowledgements(back, acknowledgements):
@@ -1050,15 +934,28 @@ def save_xml(tree, output_path: Path):
 
 
 def add_figure(parent, item, figure_number):
-    """Dodaje figuru, opis i povezane graficke datoteke."""
+    """dodaje figuru samo uz valjanu graficku datoteku."""
     caption = get_text(item)
-
     if not caption:
         return False
 
     graphics = item.get("graphics", [])
+    valid_graphics = []
 
-    if not graphics:
+    for graphic in graphics:
+        if isinstance(graphic, str):
+            href = clean_text(graphic)
+        elif isinstance(graphic, dict):
+            href = clean_text(
+                graphic.get("href") or graphic.get("file")
+            )
+        else:
+            href = ""
+
+        if href:
+            valid_graphics.append(href.replace("\\", "/"))
+
+    if not valid_graphics:
         add_paragraph(parent, caption)
         return False
 
@@ -1072,21 +969,13 @@ def add_figure(parent, item, figure_number):
         figure,
         "caption",
     )
-
     add_text_element(
         caption_element,
         "p",
         caption,
     )
 
-    for graphic in graphics:
-        href = clean_text(
-            graphic.get("href")
-        )
-
-        if not href:
-            continue
-
+    for href in valid_graphics:
         etree.SubElement(
             figure,
             "graphic",
@@ -1098,15 +987,21 @@ def add_figure(parent, item, figure_number):
     return True
 
 
-def add_section_content(section, content, figure_captions):
-    """Dodaje sadrzaj sekcije i figure."""
-    figure_counter = [0]
-
+def add_section_content(
+    section,
+    content,
+    figure_captions,
+    figure_counter,
+):
+    """dodaje tekst, popise i figure u sekciju."""
     for item in content:
-        item_type = clean_text(
-            item.get("type")
-        ).lower()
+        if not isinstance(item, dict):
+            text = get_text(item)
+            if text:
+                add_paragraph(section, text)
+            continue
 
+        item_type = clean_text(item.get("type")).lower()
         text = get_text(item)
 
         if item_type in {
@@ -1114,28 +1009,103 @@ def add_section_content(section, content, figure_captions):
             "bullet_list",
             "ordered_list",
         }:
-            add_list(
-                section,
-                item.get("items", []),
-            )
+            list_items = item.get("items", [])
+            if list_items:
+                add_list(section, list_items)
+            elif text:
+                add_paragraph(section, text)
 
         elif item_type == "figure_caption":
             figure_counter[0] += 1
-
-            add_figure(
-                section,
-                item,
-                figure_counter[0],
-            )
-
+            add_figure(section, item, figure_counter[0])
             if text:
                 figure_captions.add(text)
 
         elif text:
-            add_paragraph(
+            add_paragraph(section, text)
+
+
+def add_sections(
+    parent,
+    sections,
+    counter=None,
+    figure_captions=None,
+    figure_counter=None,
+):
+    """rekurzivno dodaje sekcije i podsekcije."""
+    if counter is None:
+        counter = [0]
+    if figure_captions is None:
+        figure_captions = set()
+    if figure_counter is None:
+        figure_counter = [0]
+
+    for section_data in sections:
+        counter[0] += 1
+        section_id = f"sec{counter[0]}"
+
+        section = etree.SubElement(
+            parent,
+            "sec",
+            id=section_id,
+        )
+
+        title = get_text(section_data.get("title"))
+        if title:
+            add_text_element(
                 section,
-                text,
+                "title",
+                title,
             )
+
+        add_section_content(
+            section,
+            section_data.get("content", []),
+            figure_captions,
+            figure_counter,
+        )
+
+        add_sections(
+            section,
+            section_data.get("subsections", []),
+            counter,
+            figure_captions,
+            figure_counter,
+        )
+
+
+def add_body(article, model):
+    """gradi glavni tekst i umece figure."""
+    body = etree.SubElement(
+        article,
+        "body",
+    )
+
+    figure_captions = set()
+    figure_counter = [0]
+
+    add_sections(
+        body,
+        model.get("body", []),
+        figure_captions=figure_captions,
+        figure_counter=figure_counter,
+    )
+
+    for figure_data in model.get("figures", []):
+        caption = get_text(figure_data)
+
+        if not caption or caption in figure_captions:
+            continue
+
+        figure_counter[0] += 1
+        add_figure(
+            body,
+            figure_data,
+            figure_counter[0],
+        )
+        figure_captions.add(caption)
+
+    return body
 
 
 def main():
